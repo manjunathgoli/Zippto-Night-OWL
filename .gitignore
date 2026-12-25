@@ -33,10 +33,11 @@ data/processed/*.duckdb
 data/processed/*.duckdb.wal
 data/processed/*.csv
 
-# OS files
+# OS & cache files
 .DS_Store
 Thumbs.db
 desktop.ini
+reports/.mplcache/
 
 # Keep small audit summaries and reports if desired (explicitly tracked)
 !reports/*.pdf
