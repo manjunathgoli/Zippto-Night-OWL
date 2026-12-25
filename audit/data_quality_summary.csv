@@ -1,0 +1,7 @@
+Issue,Raw rows affected,Cleaning action,Rows removed,Rows retained,Validation
+Mixed UTC & IST timestamps,102224,Convert legacy_pos ('Z') UTC timestamps to Asia/Kolkata; localize app timestamps as Asia/Kolkata; retain created_at_raw,0,340249,"0 mismatches between legacy_pos & Z suffix; 17,710 rows cross night/day boundary on conversion"
+Inconsistent city spellings & whitespace,102359,"Map 13 raw variants (BLR, Bangalore, bengaluru , Bombay, mumbai, Gurgaon, gurugram, Hyd, hyderabad ) to 4 canonical cities",0,340249,"0 unmapped cities; 0 mismatches vs dim_stores, dim_customers, dim_riders"
+Duplicate order IDs (cross-system sync),7404,"Normalize timestamps & cities, compare all attributes, deterministically retain 'app' (IST) & canonical city spelling",3702,336547,"0 normalized attribute conflicts across 3,702 groups; 0 dup order_ids remaining"
+Test / QA orders (is_test=True),917,"Exclude is_test=True orders (customer_id=C_TEST_QA, IDs starting with T) after deduplication",900,335647,0 test orders remain; 0 non-test orders with missing customer FK; 0 discount>gmv remain
+Cancelled orders (status=CANCELLED),8661,Exclude from delivered-order business metrics; preserve separately in fact_cancelled,8661,326986,All cancelled rows have NULL delivered_minutes; 0 cancelled orders have refunds
+"Refund rows (status=REFUNDED, -R suffix)",10005,Separate from delivered order counts; link to original_order_id and attribute to original order's date/city/type,10005,316981,"0 orphan refunds; 0 refunds on test/cancelled; 4,303 cross night/day boundary (+6h lag)"

@@ -1,0 +1,24 @@
+check_id,description,value_a,value_b,abs_diff,tolerance,status
+R1,Night + Day delivered orders = Total post-launch delivered orders,173726.0,173726.0,0.0,0.0,PASS
+R2a,Sum of city delivered orders = Total 16w delivered orders,316981.0,316981.0,0.0,0.0,PASS
+R2b,SQL Q2 sum of city orders = Total post-launch orders,173726.0,173726.0,0.0,0.0,PASS
+R3,SQL Q2 sum of city net GMV = Pandas post-launch net GMV,95121024.41,95121024.41,0.0,0.05,PASS
+R4a,FACT_ORDERS total refund_amount (16w) = FACT_REFUNDS total refund_amount,3374553.45,3374553.45,0.0,0.02,PASS
+R4b,FACT_ORDERS post-launch refund_amount = FACT_REFUNDS post-launch refund_amount,1882781.03,1882781.03,0.0,0.02,PASS
+R5,Night GMV + Day GMV = Total post-launch GMV,97003805.44,97003805.44,0.0,0.02,PASS
+R6a,free_delivery + control assigned users = dim_experiment rows,42000.0,42000.0,0.0,0.0,PASS
+R6b,Unique customer_ids in dim_experiment = dim_experiment rows,42000.0,42000.0,0.0,0.0,PASS
+R7a,Allocated store-night overhead in FACT_ORDERS = FACT_STORE_NIGHTS total,2060800.0,2060800.0,0.0,0.05,PASS
+R7b,Day order store-night overhead = 0,0.0,0.0,0.0,0.001,PASS
+R7c,"Night store-night overhead = 896 x 2300 = 2,060,800",2060800.0,2060800.0,0.0,0.05,PASS
+R8a,Pandas total CM = SQL UE1 total CM,12984588.5,12984588.5,0.003,0.1,PASS
+R8b,Sum of city night CM = SQL UE1 Night CM,-714893.05,-714893.05,0.0012,0.1,PASS
+R8c,Sum of hourly CM = Total post-launch CM,12984588.5,12984588.5,0.0,0.1,PASS
+R9a,Night repeaters <= Night customers (1+),1.0,1.0,0.0,0.0,PASS
+R9b,Pandas night repeat rate % = SQL Q8 night repeat rate %,85.72,85.72,0.0041,0.02,PASS
+R10a,Raw - Dups = Rows after dedup,336547.0,336547.0,0.0,0.0,PASS
+R10b,Delivered + Refunded + Cancelled (clean) = Rows after test removal,335647.0,335647.0,0.0,0.0,PASS
+R10c,No duplicate order_ids in FACT_ORDERS,316981.0,316981.0,0.0,0.0,PASS
+R11,Independent CM formula = stored FACT_ORDERS contribution_margin,12984588.5,12984588.5,0.0,0.05,PASS
+R12a,Pandas treatment night freq = SQL Q12,0.75,0.75,0.0,0.001,PASS
+R12b,Pandas control night freq = SQL Q12,0.65,0.65,0.0,0.001,PASS

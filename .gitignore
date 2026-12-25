@@ -1,0 +1,47 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Secrets & environment
+.env
+*.pem
+*.key
+secrets.toml
+.streamlit/secrets.toml
+
+# Raw dataset (do not commit raw 37MB+ files unless redistribution is permitted)
+data/raw/*.csv
+data/raw/*.json
+data/raw/*.zip
+*.zip
+orders.csv
+customers.csv
+riders.csv
+experiment_assignment.csv
+
+# Generated large binary artifacts (reproducible via pipeline)
+data/processed/*.parquet
+data/processed/*.duckdb
+data/processed/*.duckdb.wal
+data/processed/*.csv
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Keep small audit summaries and reports if desired (explicitly tracked)
+!reports/*.pdf
+!reports/*.json
+!reports/*.csv
+!audit/*.csv
+!audit/*.json
+!screenshots/*.png

@@ -1,0 +1,215 @@
+{
+  "total_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "check_id": "R1",
+      "description": "Night + Day delivered orders = Total post-launch delivered orders",
+      "value_a": 173726.0,
+      "value_b": 173726.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R2a",
+      "description": "Sum of city delivered orders = Total 16w delivered orders",
+      "value_a": 316981.0,
+      "value_b": 316981.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R2b",
+      "description": "SQL Q2 sum of city orders = Total post-launch orders",
+      "value_a": 173726.0,
+      "value_b": 173726.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R3",
+      "description": "SQL Q2 sum of city net GMV = Pandas post-launch net GMV",
+      "value_a": 95121024.41,
+      "value_b": 95121024.41,
+      "abs_diff": 0.0,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R4a",
+      "description": "FACT_ORDERS total refund_amount (16w) = FACT_REFUNDS total refund_amount",
+      "value_a": 3374553.45,
+      "value_b": 3374553.45,
+      "abs_diff": 0.0,
+      "tolerance": 0.02,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R4b",
+      "description": "FACT_ORDERS post-launch refund_amount = FACT_REFUNDS post-launch refund_amount",
+      "value_a": 1882781.03,
+      "value_b": 1882781.03,
+      "abs_diff": 0.0,
+      "tolerance": 0.02,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R5",
+      "description": "Night GMV + Day GMV = Total post-launch GMV",
+      "value_a": 97003805.44,
+      "value_b": 97003805.44,
+      "abs_diff": 0.0,
+      "tolerance": 0.02,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R6a",
+      "description": "free_delivery + control assigned users = dim_experiment rows",
+      "value_a": 42000.0,
+      "value_b": 42000.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R6b",
+      "description": "Unique customer_ids in dim_experiment = dim_experiment rows",
+      "value_a": 42000.0,
+      "value_b": 42000.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R7a",
+      "description": "Allocated store-night overhead in FACT_ORDERS = FACT_STORE_NIGHTS total",
+      "value_a": 2060800.0,
+      "value_b": 2060800.0,
+      "abs_diff": 0.0,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R7b",
+      "description": "Day order store-night overhead = 0",
+      "value_a": 0.0,
+      "value_b": 0.0,
+      "abs_diff": 0.0,
+      "tolerance": 0.001,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R7c",
+      "description": "Night store-night overhead = 896 x 2300 = 2,060,800",
+      "value_a": 2060800.0,
+      "value_b": 2060800.0,
+      "abs_diff": 0.0,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R8a",
+      "description": "Pandas total CM = SQL UE1 total CM",
+      "value_a": 12984588.5,
+      "value_b": 12984588.5,
+      "abs_diff": 0.003,
+      "tolerance": 0.1,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R8b",
+      "description": "Sum of city night CM = SQL UE1 Night CM",
+      "value_a": -714893.05,
+      "value_b": -714893.05,
+      "abs_diff": 0.0012,
+      "tolerance": 0.1,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R8c",
+      "description": "Sum of hourly CM = Total post-launch CM",
+      "value_a": 12984588.5,
+      "value_b": 12984588.5,
+      "abs_diff": 0.0,
+      "tolerance": 0.1,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R9a",
+      "description": "Night repeaters <= Night customers (1+)",
+      "value_a": 1.0,
+      "value_b": 1.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R9b",
+      "description": "Pandas night repeat rate % = SQL Q8 night repeat rate %",
+      "value_a": 85.72,
+      "value_b": 85.72,
+      "abs_diff": 0.0041,
+      "tolerance": 0.02,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R10a",
+      "description": "Raw - Dups = Rows after dedup",
+      "value_a": 336547.0,
+      "value_b": 336547.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R10b",
+      "description": "Delivered + Refunded + Cancelled (clean) = Rows after test removal",
+      "value_a": 335647.0,
+      "value_b": 335647.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R10c",
+      "description": "No duplicate order_ids in FACT_ORDERS",
+      "value_a": 316981.0,
+      "value_b": 316981.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R11",
+      "description": "Independent CM formula = stored FACT_ORDERS contribution_margin",
+      "value_a": 12984588.5,
+      "value_b": 12984588.5,
+      "abs_diff": 0.0,
+      "tolerance": 0.05,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R12a",
+      "description": "Pandas treatment night freq = SQL Q12",
+      "value_a": 0.75,
+      "value_b": 0.75,
+      "abs_diff": 0.0,
+      "tolerance": 0.001,
+      "status": "PASS"
+    },
+    {
+      "check_id": "R12b",
+      "description": "Pandas control night freq = SQL Q12",
+      "value_a": 0.65,
+      "value_b": 0.65,
+      "abs_diff": 0.0,
+      "tolerance": 0.001,
+      "status": "PASS"
+    }
+  ]
+}

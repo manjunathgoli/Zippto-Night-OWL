@@ -1,0 +1,13 @@
+scenario,label,cities,assumed_fee_inr,assumed_rider_cost_inr,assumed_overhead_per_sn_inr,assumed_volume_mult,est_night_orders,est_store_nights,est_cm_inr,est_cm_per_order_inr,note
+Baseline (Observed Mix),HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",11.577718706335412,58.0,2300.0,1.0,29343.0,896,-714893.05,-24.36,Actual 8-week mix (~₹11.58 avg fee)
+"All 4 Cities | Remove Free Delivery (₹25 fee, same vol)",HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",25.0,58.0,2300.0,1.0,29343.0,896,-321043.05,-10.94,Assumes no volume loss post-novelty
+"All 4 Cities | ₹25 fee, -10% conservative volume",HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",25.0,58.0,2300.0,0.9,26409.0,896,-495018.75,-18.74,Stress-tests fee elasticity
+"All 4 Cities | ₹35 fee, same vol",HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",35.0,58.0,2300.0,1.0,29343.0,896,-27613.05,-0.94,Higher night convenience fee
+All 4 Cities | +20% Volume (current fee mix),HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",11.577718706335412,58.0,2300.0,1.2,35212.0,896,-445711.66,-12.66,Organic demand growth
+All 4 Cities | -20% Volume (current fee mix),HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",11.577718706335412,58.0,2300.0,0.8,23474.0,896,-984074.44,-41.92,Downside volume shock
+All 4 Cities | Rider Cost +₹10/order (₹68),HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",11.577718706335412,68.0,2300.0,1.0,29343.0,896,-1008323.05,-34.36,Night rider wage inflation
+"All 4 Cities | Store Overhead -25% (₹1,725/night)",HYPOTHETICAL,"Bengaluru, Mumbai, Gurugram, Hyderabad",11.577718706335412,58.0,1725.0,1.0,29343.0,896,-199693.05,-6.81,Shared/lean night staffing
+BLR + MUM Only | Current fee mix,HYPOTHETICAL,"Bengaluru, Mumbai",11.577718706335412,58.0,2300.0,1.0,19043.0,448,-157446.24,-8.27,Pause GUR & HYD only
+"BLR + MUM Only | ₹25 fee, same vol",HYPOTHETICAL,"Bengaluru, Mumbai",25.0,58.0,2300.0,1.0,19043.0,448,98154.27,5.15,Pause GUR & HYD + end free delivery
+"BLR + MUM Only | ₹25 fee, -10% conservative vol",HYPOTHETICAL,"Bengaluru, Mumbai",25.0,58.0,2300.0,0.9,17139.0,448,-14701.16,-0.86,Pause GUR & HYD + ₹25 fee + elasticity
+"BLR + MUM Only | ₹25 fee, 2 stores/city? (same vol, -50% OH)",HYPOTHETICAL,"Bengaluru, Mumbai",25.0,58.0,1150.0,1.0,19043.0,448,613354.27,32.21,Hub consolidation to 2 dark stores/city
