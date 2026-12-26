@@ -15,7 +15,7 @@ An end-to-end, reproducible analytics submission evaluating Zippto's midnight-to
 |---|---|---|
 | One-Page CFO Decision Memo | [`reports/cfo_memo.pdf`](reports/cfo_memo.pdf) | Generated (1 page, visually verified) |
 | Complete Business & Technical Report | [`reports/final_report.pdf`](reports/final_report.pdf) | Generated (13 pages, visually verified) |
-| Interactive Streamlit Dashboard | [`dashboard/app.py`](dashboard/app.py) | Tested locally (0 exceptions across all 6 pages) |
+| Interactive Streamlit Dashboard | [`dashboard/app.py`](dashboard/app.py) | 8 pages, 5 global filters, drill-down and Ask the Data |
 | Live Public Dashboard URL | *Pending deployment — see Deployment Guide below* | Ready for Streamlit Community Cloud |
 | Public GitHub Repository | *Pending user auth/push — see Publishing Guide below* | Local repo ready |
 | Interview Walkthrough Guide | [`WALKTHROUGH_PREPARATION.md`](WALKTHROUGH_PREPARATION.md) | Complete |
@@ -28,20 +28,20 @@ An end-to-end, reproducible analytics submission evaluating Zippto's midnight-to
 
 Definitions: **Night** = `00:00 ≤ order_time < 04:00 IST` (after UTC→IST conversion); **Since launch** = `≥ 28 Sep 2026 00:00 IST` (W9–W16); cleaned delivered orders only.
 
-| # | Question | Verified Result |
-|---|---|---|
-| **Q1** | Delivered orders after cleaning (all 16 weeks) | **316,981** (143,255 pre-launch + 173,726 post-launch) |
-| **Q2** | Net GMV (GMV − Refunds) by city since launch, ranked | 1. **Bengaluru** ₹3,21,23,772 · 2. **Mumbai** ₹2,91,64,027 · 3. **Gurugram** ₹1,70,17,373 · 4. **Hyderabad** ₹1,68,15,853 |
-| **Q3** | Share of orders since launch that are night (%) | **16.89%** (29,343 / 173,726) |
-| **Q4** | Average order value (gross GMV) since launch | Night **₹475.08** · Day **₹575.30** |
-| **Q5** | On-time % since launch (`delivered ≤ promised`) | Night **80.31%** (15-min SLA) · Day **66.58%** (10-min SLA) |
-| **Q6** | Contribution margin / order since launch | Night **-₹24.36** (pre-refund -₹21.52) · Day **+₹94.88** (pre-refund +₹97.17) |
-| **Q7** | City with most negative CM per night order | **Hyderabad (-₹54.67/order; -₹2,76,700 total)** |
-| **Q8** | Night repeat rate (≥2 / ≥1 night buyers) | **85.72%** (7,687 / 8,968 customers) |
-| **Q9** | Refund rate (refunded GMV / gross GMV) | Night **2.72%** · Day **1.81%** |
-| **Q10** | Duplicate order rows removed | **3,702** (3,477 DEL + 123 REF + 102 CAN; 0 conflicts post-norm) |
-| **Q11** | Raw rows stamped in UTC (`legacy_pos` / `Z`) | **102,224** |
-| **Q12** | Experiment: night orders/assigned user & % lift | Free Delivery **0.7467** vs Control **0.6501** (**+14.85% lift**, p = 1.66e-10; decays to **-0.03%** by W8) |
+| # | Question | Verified Result | Query |
+|---|---|---|---|
+| **Q1** | Delivered orders after cleaning (all 16 weeks) | **316,981** (143,255 pre-launch + 173,726 post-launch) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q1 |
+| **Q2** | Net GMV (GMV − Refunds) by city since launch, ranked | 1. **Bengaluru** ₹3,21,23,772 · 2. **Mumbai** ₹2,91,64,027 · 3. **Gurugram** ₹1,70,17,373 · 4. **Hyderabad** ₹1,68,15,853 | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q2 |
+| **Q3** | Share of orders since launch that are night orders (%) | **16.89%** (29,343 / 173,726) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q3 |
+| **Q4** | Average order value (gross GMV) since launch | Night **₹475.08** · Day **₹575.30** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q4 |
+| **Q5** | On-time % since launch (delivered ≤ promised) | Night **80.31%** (15-min SLA) · Day **66.58%** (10-min SLA) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q5 |
+| **Q6** | Contribution margin / order since launch | Night **-₹24.36** (pre-refund -₹21.52) · Day **+₹94.88** (pre-refund +₹97.17) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q6 |
+| **Q7** | City with most negative CM per night order | **Hyderabad (-₹54.67/order; -₹2,76,700 total)** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q7 |
+| **Q8** | Night repeat rate (≥2 / ≥1 night buyers) | **85.72%** (7,687 / 8,968 customers) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q8 |
+| **Q9** | Refund rate (refunded GMV / gross GMV) | Night **2.72%** · Day **1.81%** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q9 |
+| **Q10** | Duplicate order rows removed | **3,702** (3,477 DEL + 123 REF + 102 CAN; 0 conflicts post-norm) | [sql/00_raw_audit.sql](sql/00_raw_audit.sql) · Q10 |
+| **Q11** | Raw rows stamped in UTC (legacy_pos / Z) | **102,224** | [sql/00_raw_audit.sql](sql/00_raw_audit.sql) · Q11 |
+| **Q12** | Experiment: night orders/assigned user & % lift | Free Delivery **0.7467** vs Control **0.6501** (**+14.85% lift**, p = 1.66e-10; decays to **-0.03%** by W8) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q12 |
 
 ---
 
@@ -79,7 +79,7 @@ DuckDB (zippto.duckdb) + Parquet (star schema: fact_orders, fact_refunds, fact_s
 
 - **Data & SQL:** Python 3.12, Pandas, NumPy, DuckDB (native Parquet + SQL engine)
 - **Statistics & Forecasting:** SciPy (z-test, χ², Welch t-test, L-BFGS-B exponential smoothing), customer-level bootstrap (`B = 5,000`, `seed = 42`), Scikit-learn
-- **Dashboard & BI:** Streamlit, Plotly (6 interactive pages, 5 global filters, drill-down, safe Ask-the-Data SQL templates)
+- **Dashboard & BI:** Streamlit, Plotly (8 interactive pages, 5 global filters, drill-down, safe Ask-the-Data SQL templates)
 - **Reporting & QA:** Matplotlib (200-DPI charts), ReportLab (`DejaVuSans` TTF for `₹` rendering), Pytest
 
 ---
@@ -96,16 +96,16 @@ python -m venv .venv
 .venv\Scripts\activate      # Windows  (or: source .venv/bin/activate on macOS/Linux)
 pip install -r requirements.txt
 
-# 3. Download dataset into data/raw/ (see data/README.md)
-#    https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip
+# 3. Extract the assignment dataset into data/raw/ (see data/README.md)
 
-# 4. Run full end-to-end pipeline + charts + PDF reports + tests
+# 4. Rebuild analytical tables and reports
 python -m src.run_pipeline
 python -m src.generate_charts
 python -m src.generate_reports
+# 5. Run the quality and dashboard checks
 pytest -v
 
-# 5. Launch interactive dashboard
+# 6. Launch interactive dashboard
 streamlit run dashboard/app.py
 ```
 
@@ -113,12 +113,15 @@ streamlit run dashboard/app.py
 
 ## Publishing to GitHub & Deploying Live Dashboard
 
-1. **Create public GitHub repo** named `zippto-night-owl-analytics` on GitHub.
-2. Push this local repository:
+1. Create an empty public GitHub repository named `zippto-night-owl-analytics`.
+2. From this directory, set its URL and publish the tracked source, reports, and audit artifacts:
    ```bash
    git remote add origin https://github.com/<your-username>/zippto-night-owl-analytics.git
-   git push -u origin main
+   git add README.md WALKTHROUGH_PREPARATION.md .streamlit dashboard src sql tests reports audit notebooks requirements.txt .gitignore data/README.md
+   git commit -m "Complete Zippto Night Owl analytics submission"
+   git push -u origin HEAD:main
    ```
-3. **Deploy to Streamlit Community Cloud:**
+   Raw and processed data are excluded from Git. Do not publish them unless redistribution is explicitly allowed.
+3. Deploy to Streamlit Community Cloud with `dashboard/app.py` as the entry point. On first launch, `dashboard/bootstrap.py` downloads the assignment archive from the supplied public dataset URL, extracts only the expected source files, runs the pipeline, and checks that the dashboard artifacts were created. Later launches reuse those local artifacts. The deployment therefore needs outbound access to the dataset URL and enough memory/time for the initial pipeline run.
    - Sign in at https://share.streamlit.io → *New app* → select repo `zippto-night-owl-analytics`, branch `main`, main file `dashboard/app.py`.
-   - Note: Since raw CSVs are excluded from Git for data-redistribution hygiene, add a small startup download hook OR host the processed Parquet/DuckDB artifacts privately via Streamlit Secrets (`ZIPPTO_DATA_DIR`).
+4. Add the public GitHub and dashboard URLs to this README and the submission form. A private data store needs an authenticated download integration; setting `ZIPPTO_DATA_DIR` only points to a directory and does not fetch files.
