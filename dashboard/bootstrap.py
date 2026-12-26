@@ -33,6 +33,14 @@ def ensure_dashboard_data() -> None:
     if all(path.is_file() for path in READY_FILES):
         return
 
+    if sys.version_info[:2] >= (3, 14):
+        running = f"{sys.version_info[0]}.{sys.version_info[1]}"
+        raise RuntimeError(
+            f"The first-launch analytics build is verified on Python 3.12, but this app is running Python {running}. "
+            "Redeploy it with Python 3.12 selected in Streamlit Community Cloud Advanced settings. "
+            "Community Cloud cannot change the Python version of an existing app; delete and redeploy it."
+        )
+
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     if not all((RAW_DIR / name).is_file() for name in REQUIRED_FILES):
         archive_path = RAW_DIR / "zippto_night_owl_v1.1.zip"
@@ -58,12 +66,27 @@ def ensure_dashboard_data() -> None:
         if missing:
             raise RuntimeError(f"Dataset archive is missing required files: {', '.join(missing)}")
 
-    subprocess.run(
-        [sys.executable, "-m", "src.run_pipeline"],
-        cwd=PROJECT_ROOT,
-        check=True,
-        timeout=900,
-    )
+    try:
+        result = subprocess.run(
+            [sys.executable, "-m", "src.run_pipeline"],
+            cwd=PROJECT_ROOT,
+            capture_output=True,
+            text=True,
+            timeout=900,
+            check=False,
+        )
+    except subprocess.TimeoutExpired as exc:
+        output = "\n".join(
+            part.decode("utf-8", errors="replace") if isinstance(part, bytes) else (part or "")
+            for part in (exc.stdout, exc.stderr)
+        )
+        raise RuntimeError(f"Analytics build exceeded 15 minutes. Last output:\n{output[-12000:]}") from exc
+
+    if result.returncode:
+        details = (result.stdout + "\n" + result.stderr)[-16000:]
+        raise RuntimeError(
+            f"Analytics build exited with status {result.returncode}. Last pipeline output:\n{details}"
+        )
 
     missing_outputs = [str(path.relative_to(PROJECT_ROOT)) for path in READY_FILES if not path.is_file()]
     if missing_outputs:

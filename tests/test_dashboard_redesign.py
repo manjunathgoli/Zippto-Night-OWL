@@ -17,8 +17,16 @@ from dashboard.data_service import (
     load_bundle,
     summarize_orders,
 )
+from dashboard import bootstrap
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_cloud_first_launch_rejects_python_314_with_actionable_message(monkeypatch, tmp_path):
+    monkeypatch.setattr(bootstrap, "READY_FILES", (tmp_path / "missing.parquet",))
+    monkeypatch.setattr(bootstrap.sys, "version_info", (3, 14, 0))
+    with pytest.raises(RuntimeError, match="verified on Python 3.12"):
+        bootstrap.ensure_dashboard_data()
 
 
 def test_app_shell_boots_cleanly():
