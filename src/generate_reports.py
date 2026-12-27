@@ -176,7 +176,7 @@ def build_cfo_memo(data: dict) -> Path:
     story.append(_callout(
         "<b>1. DECISION: CONTINUE WITH MODIFICATIONS</b>  —  Do <u>not</u> discontinue Night Owl outright, and do <u>not</u> keep subsidizing free delivery across all 4 cities. "
         "<b>Immediately (a) eliminate free night delivery (reinstate ₹25 fee) and (b) pause night ops in Gurugram & Hyderabad</b> while operating Bengaluru & Mumbai as lean night hubs. "
-        "Under current demand volumes, BLR + MUM at ₹25 fee shift from <b>-₹1.57L loss</b> to <b>+₹0.98L (+₹5.15/order) CM positive</b> (hypothetical scenario, pre-elasticity); hub consolidation to 2 dark stores/city unlocks up to <b>+₹6.13L</b>.",
+        "If order volumes hold (no drop after the fee change), BLR + MUM at a ₹25 fee move from <b>-₹1.57L loss</b> to <b>+₹0.98L (+₹5.15/order)</b> (hypothetical best case). With a 10% drop in orders they stay at about <b>-₹0.15L</b>. Hub consolidation to 2 dark stores/city could add up to <b>+₹6.13L</b> if its cost saving materialises (untested assumption).",
         bg=GREEN_BG, accent=EMERALD, width=W, pad=6,
     ))
     story.append(Spacer(1, 6))
