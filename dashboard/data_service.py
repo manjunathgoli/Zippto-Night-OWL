@@ -27,7 +27,8 @@ MIN_DATASET_DATE = date(2026, 8, 3)     # Week 1 start
 MAX_DATASET_DATE = date(2026, 11, 22)
 
 
-@st.cache_data(show_spinner="Loading Zippto Night Owl data...")
+# cache_resource shares one read-only copy; cache_data would copy every table on each call.
+@st.cache_resource(show_spinner="Loading Zippto Night Owl data...")
 def load_bundle() -> Dict[str, Any]:
     """Load all processed DuckDB tables & validated JSON/CSV analytical artifacts once."""
     tables = load_processed_tables()
