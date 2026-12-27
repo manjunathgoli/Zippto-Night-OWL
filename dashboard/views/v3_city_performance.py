@@ -112,8 +112,8 @@ def render() -> None:
                 text=[f"{v:.1f} ord/sn ({fmt_num(t)} total)" for v, t in zip(p["orders_per_sn"], p["orders"])],
                 textposition="outside",
             ))
-            fig_v.add_vline(x=38.9, line_dash="dot", line_color=TOKENS["positive"], annotation_text="₹25-fee BE (38.9)", annotation_position="top")
-            fig_v.add_vline(x=50.1, line_dash="dash", line_color=TOKENS["negative"], annotation_text="Mix BE (50.1)", annotation_position="bottom right")
+            fig_v.add_vline(x=37.1, line_dash="dot", line_color=TOKENS["positive"], annotation_text="₹25-fee BE (37.1)", annotation_position="top")
+            fig_v.add_vline(x=47.2, line_dash="dash", line_color=TOKENS["negative"], annotation_text="Mix BE (47.2)", annotation_position="bottom right")
             fig_v.update_xaxes(range=[0, max(p["orders_per_sn"].max() * 2.3, 95)], title="Average Orders per Store-Night")
             chart_with_table(fig_v, 260, show_legend=False)
             takeaway_box("Bengaluru & Mumbai generate nearly 2× the nightly orders per store of Gurugram & Hyderabad.")

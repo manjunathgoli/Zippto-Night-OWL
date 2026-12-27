@@ -57,7 +57,7 @@ def render() -> None:
     with st.container(border=True):
         chart_header(
             "Where does the money from one night order go?",
-            "Green adds cash, red subtracts costs, purple shows running subtotals (post-discount & post-refund).",
+            "Green adds cash, red subtracts costs, purple shows running subtotals (after discounts, per the cost-sheet formula).",
         )
         ngm_o = s["net_goods_margin"] / n
         fee_o = s["delivery_fee"] / n

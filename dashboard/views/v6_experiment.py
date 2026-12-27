@@ -187,7 +187,7 @@ def render() -> None:
     with bcols[1]:
         with st.container(border=True):
             st.markdown("<div class='zp-bottom-line-title'><b>Did it make Zippto richer?</b></div>", unsafe_allow_html=True)
-            st.caption("No. Waiving ₹25 per order drove 79% (−₹5.63L) of total night losses and cut total money left per customer by ₹14.45.")
+            st.caption("No. Waiving ₹25 per order drove 82% (−₹5.19L) of total night losses and cut total money left per customer by ₹14.16.")
     with bcols[2]:
         with st.container(border=True):
             st.markdown("<div class='zp-bottom-line-title'><b>What should we do?</b></div>", unsafe_allow_html=True)

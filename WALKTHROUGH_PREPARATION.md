@@ -23,7 +23,7 @@ Concise, defensible talking points for the three core evaluation areas plus like
 
 **Formula (from `cost_sheet.json` + Addendum C):**
 
-- `Net Goods Margin = 22% × (GMV − Discount + Signed Refund GMV)`
+- `Net Goods Margin = 22% × (GMV − Discount)` (the cost_sheet.json formula; refund-adjusted margin is only a sensitivity)
 - `Net Revenue = Net Goods Margin + Original Delivery Fee Revenue`
 - `Contribution Margin = Net Revenue − Rider Cost (hourly) − ₹7 Packaging − Store-Night Overhead`
 
@@ -31,10 +31,10 @@ Concise, defensible talking points for the three core evaluation areas plus like
 
 **Headline numbers (post-launch W9–W16):**
 
-- **Night (29,343 orders):** ₹110.87 net revenue − ₹58.00 rider − ₹7.00 packaging = **+₹45.87 pre-overhead CM/order**; minus ₹70.23 overhead = **-₹24.36/order** (**-₹7,14,893 total**). Pre-refund sensitivity (`cost_sheet.json` literal formula): **-₹21.52/order (-₹6,31,513 total)**.
-- **Day (144,383 orders):** **+₹94.88/order** (**+₹1,36,99,482 total**; pre-refund +₹97.17/order).
-- **Break-even orders/store-night:** `₹2,300 / ₹45.87 = 50.1` (current blended mix); **`₹2,300 / ₹59.13 = 38.9` at ₹25 fee** (Control arm).
-- **City breakdown:** Bengaluru (**45.0 ord/sn**, -₹4.69/ord) and Mumbai (**40.1 ord/sn**, -₹12.34/ord) would clear the ~39 ord/sn break-even that applies at a ₹25 fee, but **both still lose money at today's average fee of ~₹11.58**. Gurugram (**23.4**, -₹53.49) and Hyderabad (**22.6**, -₹54.67) generate **78% of total night losses**.
+- **Night (29,343 orders):** ₹113.71 net revenue − ₹58.00 rider − ₹7.00 packaging = **+₹48.71 pre-overhead CM/order**; minus ₹70.23 overhead = **-₹21.52/order** (**-₹6,31,513 total**), using the `cost_sheet.json` formula. Sensitivity if refunded margin is also reversed: **-₹24.36/order (-₹7,14,893 total)**.
+- **Day (144,383 orders):** **+₹97.17/order** (**+₹1,40,30,314 total**; refund-adjusted +₹94.88/order).
+- **Break-even orders/store-night:** `₹2,300 / ₹48.71 = 47.2` (current blended mix); **`₹2,300 / ₹61.99 = 37.1` at ₹25 fee** (Control arm).
+- **City breakdown:** Bengaluru (**45.0 ord/sn**, -₹1.77/ord) and Mumbai (**40.1 ord/sn**, -₹9.41/ord) would clear the ~37 ord/sn break-even that applies at a ₹25 fee, but **both still lose money at today's average fee of ~₹11.58**. Gurugram (**23.4**, -₹50.65) and Hyderabad (**22.6**, -₹52.14) generate **84% of total night losses**.
 
 **Critical caveat:** Contribution margin ≠ operating profit or company net profit (excludes corporate G&A, tech, marketing, support, depreciation).
 
@@ -43,7 +43,7 @@ Concise, defensible talking points for the three core evaluation areas plus like
 ## 3. Could the Experiment Result Be Wrong? (Walkthrough Question 3)
 
 1. **Headline lift is distorted by a novelty effect:** Aggregate ITT lift is **+14.85%** (0.7467 vs 0.6501 night orders/user, p = 1.66e-10). However, weekly lift decays from **+36.57% in W1 to -0.03% in W8 (p = 0.994)**. The treatment's weekly night frequency falls from 0.108 to 0.084, while control stays between 0.079 and 0.085. Trusting the 8-week average alone would lead to the **wrong** business decision.
-2. **Multiple comparisons:** Secondary ITT p-values are adjusted using Holm-Bonferroni; the negative CM effect (`-₹14.45/user`, adj p = 2.3e-5) survives cleanly.
+2. **Multiple comparisons:** Secondary ITT p-values are adjusted using Holm-Bonferroni; the negative CM effect (`-₹14.16/user`, adj p = 5.1e-5) survives cleanly.
 3. **Conditional metrics carry selection bias:** Conditional AOV (`₹475.54` vs `₹474.54`, p = 0.71) and conditional repeat rate (`88.1%` vs `83.3%`) condition on post-treatment ordering; primary causal claims rely strictly on **ITT** across all 42,000 assigned users.
 4. **Short observation window (8 weeks):** Seasonality, holidays, and long-term habit formation (>6 months) cannot be observed.
 5. **Balance is good but not perfect:** `21,098` vs `20,902` (χ² = 0.91, p = 0.34, no sample ratio mismatch); city χ² = 2.41, p = 0.49. Every pre-launch covariate has a standardised difference below 0.1, but days since signup differ slightly (p = 0.009, SMD −0.026). Say this openly rather than claiming perfect balance.
@@ -56,7 +56,7 @@ Concise, defensible talking points for the three core evaluation areas plus like
 - **Why DuckDB?** Zero-server embedded OLAP engine that executes analytical SQL over 300k+ rows in milliseconds, supports native Parquet I/O without external DLLs, and makes the entire repo 100% reproducible locally.
 - **Why SQL and Python together?** SQL is declarative, transparent, and auditable for business KPIs and joins; Python excels at messy data cleaning, audit logging, vectorized customer-level bootstrapping, forecasting, and visualization.
 - **Why customer-level bootstrap instead of order-level t-test?** Multiple orders from the same customer are correlated (average 3.27 night orders/night buyer). Treating orders as independent artificially shrinks standard errors and inflates false positives.
-- **What is statistical significance vs business significance?** Statistical significance asks whether an effect is unlikely to be random noise (p < 0.05); business significance asks whether it moves the needle financially (free delivery has p = 1.7e-10 overall, yet loses -₹14.45 CM/user).
+- **What is statistical significance vs business significance?** Statistical significance asks whether an effect is unlikely to be random noise (p < 0.05); business significance asks whether it moves the needle financially (free delivery has p = 1.7e-10 overall, yet loses -₹14.16 CM/user).
 - **What is a 95% confidence interval?** If the experiment were repeated identically many times, 95% of constructed intervals would contain the true population treatment effect.
 - **Why does AOV not establish profitability?** A high AOV with heavy discounts, high rider costs (₹58 at night), or low fixed-cost absorption (23 orders/store-night) can still lose money per order.
 - **Why include zero-order store-nights?** Because rent/staffing for an open dark store is incurred whether 0 or 50 orders arrive. Omitting zero-order nights understates fixed cost per order.

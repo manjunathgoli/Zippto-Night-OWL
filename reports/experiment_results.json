@@ -87,11 +87,11 @@
       },
       {
         "covariate": "Pre-launch CM / user (INR)",
-        "treatment_mean": 323.3703,
-        "control_mean": 325.9711,
-        "abs_diff": -2.6008,
-        "smd": -0.0083,
-        "p_value": 0.3934,
+        "treatment_mean": 331.3982,
+        "control_mean": 333.5692,
+        "abs_diff": -2.171,
+        "smd": -0.0068,
+        "p_value": 0.4845,
         "balanced_smd_lt_0_1": true
       },
       {
@@ -238,16 +238,16 @@
       "role": "Secondary",
       "method": "Customer-level bootstrap (B=5,000) + Welch t-test",
       "unit": "INR/user",
-      "treatment": 301.9674,
-      "control": 316.4138,
-      "abs_diff": -14.4464,
-      "rel_lift_pct": -4.57,
-      "ci_95_low": -20.5293,
-      "ci_95_high": -8.5228,
-      "p_value": 3.899585162131613e-06,
-      "effect_size": -0.0451,
+      "treatment": 311.9727,
+      "control": 326.1314,
+      "abs_diff": -14.1587,
+      "rel_lift_pct": -4.34,
+      "ci_95_low": -20.4172,
+      "ci_95_high": -8.1278,
+      "p_value": 8.427710265103089e-06,
+      "effect_size": -0.0435,
       "note": "",
-      "p_value_holm_adjusted": 2.3397510972789677e-05,
+      "p_value_holm_adjusted": 5.0566261590618534e-05,
       "stat_significant_5pct": true
     },
     {
@@ -256,16 +256,16 @@
       "role": "Secondary",
       "method": "Customer-level bootstrap (B=5,000) + Welch t-test",
       "unit": "INR/user",
-      "treatment": -26.6898,
-      "control": -7.262,
-      "abs_diff": -19.4278,
+      "treatment": -24.5768,
+      "control": -5.4058,
+      "abs_diff": -19.1711,
       "rel_lift_pct": null,
-      "ci_95_low": -20.8197,
-      "ci_95_high": -18.0879,
-      "p_value": 5.101522842041191e-166,
-      "effect_size": -0.2689,
+      "ci_95_low": -20.5205,
+      "ci_95_high": -17.8683,
+      "p_value": 4.88099262737146e-174,
+      "effect_size": -0.2755,
       "note": "Includes allocated night-store overhead on each user's night orders.",
-      "p_value_holm_adjusted": 3.5710659894288335e-165,
+      "p_value_holm_adjusted": 3.416694839160022e-173,
       "stat_significant_5pct": true
     },
     {
@@ -325,9 +325,9 @@
       "ctrl_night_conv_pct": 6.61,
       "conv_lift_pct": 29.68,
       "conv_p_value": 0.0,
-      "treat_total_cm_per_user": 37.78,
-      "ctrl_total_cm_per_user": 39.86,
-      "total_cm_diff_per_user": -2.08
+      "treat_total_cm_per_user": 39.05,
+      "ctrl_total_cm_per_user": 41.1,
+      "total_cm_diff_per_user": -2.04
     },
     {
       "week_num": 10,
@@ -348,9 +348,9 @@
       "ctrl_night_conv_pct": 6.75,
       "conv_lift_pct": 20.71,
       "conv_p_value": 0.0,
-      "treat_total_cm_per_user": 37.62,
-      "ctrl_total_cm_per_user": 40.3,
-      "total_cm_diff_per_user": -2.68
+      "treat_total_cm_per_user": 38.92,
+      "ctrl_total_cm_per_user": 41.57,
+      "total_cm_diff_per_user": -2.65
     },
     {
       "week_num": 11,
@@ -371,9 +371,9 @@
       "ctrl_night_conv_pct": 7.09,
       "conv_lift_pct": 8.24,
       "conv_p_value": 0.02218,
-      "treat_total_cm_per_user": 37.9,
-      "ctrl_total_cm_per_user": 40.0,
-      "total_cm_diff_per_user": -2.1
+      "treat_total_cm_per_user": 39.09,
+      "ctrl_total_cm_per_user": 41.21,
+      "total_cm_diff_per_user": -2.12
     },
     {
       "week_num": 12,
@@ -394,9 +394,9 @@
       "ctrl_night_conv_pct": 6.75,
       "conv_lift_pct": 10.95,
       "conv_p_value": 0.00325,
-      "treat_total_cm_per_user": 38.03,
-      "ctrl_total_cm_per_user": 39.1,
-      "total_cm_diff_per_user": -1.07
+      "treat_total_cm_per_user": 39.34,
+      "ctrl_total_cm_per_user": 40.4,
+      "total_cm_diff_per_user": -1.06
     },
     {
       "week_num": 13,
@@ -417,9 +417,9 @@
       "ctrl_night_conv_pct": 6.78,
       "conv_lift_pct": 7.8,
       "conv_p_value": 0.03406,
-      "treat_total_cm_per_user": 37.57,
-      "ctrl_total_cm_per_user": 38.56,
-      "total_cm_diff_per_user": -1.0
+      "treat_total_cm_per_user": 38.82,
+      "ctrl_total_cm_per_user": 39.68,
+      "total_cm_diff_per_user": -0.86
     },
     {
       "week_num": 14,
@@ -440,9 +440,9 @@
       "ctrl_night_conv_pct": 6.89,
       "conv_lift_pct": 9.46,
       "conv_p_value": 0.00986,
-      "treat_total_cm_per_user": 37.62,
-      "ctrl_total_cm_per_user": 39.82,
-      "total_cm_diff_per_user": -2.19
+      "treat_total_cm_per_user": 38.76,
+      "ctrl_total_cm_per_user": 41.07,
+      "total_cm_diff_per_user": -2.31
     },
     {
       "week_num": 15,
@@ -463,9 +463,9 @@
       "ctrl_night_conv_pct": 6.77,
       "conv_lift_pct": 6.21,
       "conv_p_value": 0.09081,
-      "treat_total_cm_per_user": 38.2,
-      "ctrl_total_cm_per_user": 39.18,
-      "total_cm_diff_per_user": -0.98
+      "treat_total_cm_per_user": 39.52,
+      "ctrl_total_cm_per_user": 40.36,
+      "total_cm_diff_per_user": -0.84
     },
     {
       "week_num": 16,
@@ -486,9 +486,9 @@
       "ctrl_night_conv_pct": 7.17,
       "conv_lift_pct": -3.38,
       "conv_p_value": 0.33264,
-      "treat_total_cm_per_user": 37.25,
-      "ctrl_total_cm_per_user": 39.6,
-      "total_cm_diff_per_user": -2.35
+      "treat_total_cm_per_user": 38.46,
+      "ctrl_total_cm_per_user": 40.75,
+      "total_cm_diff_per_user": -2.29
     }
   ],
   "novelty_trend": {
@@ -514,7 +514,7 @@
       "ci_95_low": 0.0237,
       "ci_95_high": 0.124,
       "p_value": 0.00568,
-      "cm_diff_per_user_inr": -2.19
+      "cm_diff_per_user_inr": -1.66
     },
     {
       "city": "Gurugram",
@@ -527,7 +527,7 @@
       "ci_95_low": 0.0642,
       "ci_95_high": 0.2077,
       "p_value": 0.00015,
-      "cm_diff_per_user_inr": -19.18
+      "cm_diff_per_user_inr": -18.82
     },
     {
       "city": "Hyderabad",
@@ -540,7 +540,7 @@
       "ci_95_low": 0.0012,
       "ci_95_high": 0.1356,
       "p_value": 0.05577,
-      "cm_diff_per_user_inr": -30.57
+      "cm_diff_per_user_inr": -30.22
     },
     {
       "city": "Mumbai",
@@ -553,7 +553,7 @@
       "ci_95_low": 0.0628,
       "ci_95_high": 0.171,
       "p_value": 2e-05,
-      "cm_diff_per_user_inr": -16.77
+      "cm_diff_per_user_inr": -16.84
     }
   ],
   "bonus_a_daytime_behaviour": {

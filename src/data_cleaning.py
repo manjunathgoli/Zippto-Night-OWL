@@ -482,17 +482,16 @@ def run_cleaning_pipeline(data_dir: str | Path | None = None) -> Dict[str, objec
     )
 
     # Contribution Margin calculations
-    # Primary model (Addendum C: refund-adjusted net goods margin):
-    #   net_goods_margin = 0.22 * (gmv - discount + signed_refund_gmv)
+    # Primary model: the formula given in cost_sheet.json
+    #   net_goods_margin = 0.22 * (gmv - discount)
     #   net_revenue = net_goods_margin + delivery_fee
     #   contribution_margin = net_revenue - rider_cost - packaging_cost - store_night_cost
+    # Sensitivity (*_after_refund): also reverses the 22% margin on refunded GMV.
     delivered["gross_margin_before_refund"] = gross_margin_rate * (delivered["gmv"] - delivered["discount"])
-    delivered["net_goods_margin"] = gross_margin_rate * (
-        delivered["gmv"] - delivered["discount"] + delivered["signed_refund_gmv"]
-    )
+    delivered["net_goods_margin"] = delivered["gross_margin_before_refund"]
     delivered["refund_margin_impact"] = gross_margin_rate * delivered["signed_refund_gmv"]
     delivered["net_revenue"] = delivered["net_goods_margin"] + delivered["delivery_fee"]
-    delivered["net_revenue_pre_refund"] = delivered["gross_margin_before_refund"] + delivered["delivery_fee"]
+    delivered["net_revenue_after_refund"] = delivered["net_revenue"] + delivered["refund_margin_impact"]
     delivered["total_variable_cost"] = delivered["rider_cost"] + delivered["packaging_cost"]
     delivered["contribution_margin_pre_store"] = (
         delivered["net_revenue"] - delivered["rider_cost"] - delivered["packaging_cost"]
@@ -500,8 +499,8 @@ def run_cleaning_pipeline(data_dir: str | Path | None = None) -> Dict[str, objec
     delivered["contribution_margin"] = (
         delivered["contribution_margin_pre_store"] - delivered["store_night_cost"]
     )
-    delivered["contribution_margin_pre_refund"] = (
-        delivered["net_revenue_pre_refund"]
+    delivered["contribution_margin_after_refund"] = (
+        delivered["net_revenue_after_refund"]
         - delivered["rider_cost"]
         - delivered["packaging_cost"]
         - delivered["store_night_cost"]
@@ -527,10 +526,10 @@ def run_cleaning_pipeline(data_dir: str | Path | None = None) -> Dict[str, objec
         "gmv", "discount", "delivery_fee", "promised_minutes", "delivered_minutes",
         "has_valid_delivery_time", "is_on_time", "signed_refund_gmv", "refund_amount",
         "refund_count", "has_refund", "net_gmv", "gross_margin_before_refund",
-        "refund_margin_impact", "net_goods_margin", "net_revenue", "net_revenue_pre_refund",
+        "refund_margin_impact", "net_goods_margin", "net_revenue", "net_revenue_after_refund",
         "rider_cost", "packaging_cost", "store_night_overhead_direct",
         "store_night_overhead_stranded", "store_night_cost", "total_variable_cost",
-        "contribution_margin_pre_store", "contribution_margin", "contribution_margin_pre_refund",
+        "contribution_margin_pre_store", "contribution_margin", "contribution_margin_after_refund",
     ]
     fact_orders = delivered[fact_orders_cols].copy()
     # Convert date objects to string for safe Parquet/DuckDB compatibility alongside timestamp

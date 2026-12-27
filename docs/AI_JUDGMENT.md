@@ -14,7 +14,7 @@ This note is written for a reviewer. It says where AI helped, how its output was
 
 - **Independent recomputation.** I rebuilt the headline counts directly from `orders.csv` in a separate script (delivered orders, post-launch orders, night orders, night share, AOV). They matched the pipeline exactly: 316,981 delivered, 173,726 since launch, 29,343 night orders.
 - **Reconciliation checks.** `reports/reconciliation_audit.csv` lists 23 checks. All pass. They cover order totals, GMV, refunds, overhead and experiment counts.
-- **Automated tests.** 47 tests cover cleaning rules, metrics, unit economics, store-nights, refunds, experiment rules (intention-to-treat denominator, lift formula, confidence intervals, sample ratio mismatch) and whether every dashboard page renders without error.
+- **Automated tests.** 56 tests cover cleaning rules, metrics, unit economics, store-nights, refunds, experiment rules (intention-to-treat denominator, lift formula, confidence intervals, sample ratio mismatch) and whether every dashboard page renders without error.
 - **Cross-checking numbers.** Figures in the memo, report, README and dashboard were compared with the JSON results files. Several hard-coded figures were found and fixed (see below).
 - **Source data.** The raw CSV files were not modified. The pipeline reads them and writes new files only.
 
@@ -41,10 +41,16 @@ This note is written for a reviewer. It says where AI helped, how its output was
 - *Caught by:* reading the covariate-balance table.
 - *Fixed:* the walkthrough now states the imbalance.
 
+**6. Refunds were deducted from contribution margin.** The AI-built margin model took 22% of refunded GMV out of net revenue. `cost_sheet.json` defines net revenue as 22% of (GMV − discount) + delivery fee, with no refund term. The headline night figure was −₹24.36 per order; with the specified formula it is −₹21.52 (day: +₹97.17, not +₹94.88).
+- *Caught by:* recomputing all 12 answers from the raw CSVs without the project code and reading the cost sheet's wording again.
+- *Fixed:* the cost-sheet formula is now the headline everywhere; the refund-adjusted figure is kept as a labelled sensitivity.
+- *Note:* the amounts quoted in mistakes 2 and 4 are the values under the earlier formula. The current ones are 82% (−₹5.19L) and +₹1.54L.
+
 ## What validation would have caught each mistake
 
 | Mistake | Check that would have caught it |
 |---|---|
+| Refunds taken out of margin | Recomputing from raw data against the formula in cost_sheet.json |
 | 27 vs 23 checks | Counting rows in the audit file |
 | Dropping a correct 79% figure | Recomputing from the group-level results |
 | Break-even at the wrong fee | Comparing against the current-fee scenario row |

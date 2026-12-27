@@ -95,9 +95,9 @@ def test_dashboard_kpis_match_duckdb_sql_exact():
     assert s_night["orders"] == 29343
     assert s_day["orders"] == 144383
     assert len(fsn) == 896
-    assert abs(s_night["cm"] - (-714893.05)) < 0.10
-    assert abs(s_night["cm_per_order"] - (-24.36)) < 0.02
-    assert abs(s_day["cm_per_order"] - 94.88) < 0.02
+    assert abs(s_night["cm"] - (-631513.43)) < 0.10
+    assert abs(s_night["cm_per_order"] - (-21.52)) < 0.02
+    assert abs(s_day["cm_per_order"] - 97.17) < 0.02
     assert abs(s_night["night_repeat_rate_pct"] - 85.72) < 0.02
     assert abs(s_night["refund_rate_pct"] - 2.72) < 0.02
     assert abs(s_night["on_time_pct"] - 80.31) < 0.02

@@ -118,7 +118,7 @@ def run_reconciliation_audit() -> Dict[str, object]:
 
     # 11. Independent component formula check for CM
     recomputed_cm = (
-        0.22 * (post["gmv"] - post["discount"] + post["signed_refund_gmv"])
+        0.22 * (post["gmv"] - post["discount"])
         + post["delivery_fee"]
         - post["rider_cost"]
         - post["packaging_cost"]

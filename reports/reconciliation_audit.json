@@ -115,26 +115,26 @@
     {
       "check_id": "R8a",
       "description": "Pandas total CM = SQL UE1 total CM",
-      "value_a": 12984588.5,
-      "value_b": 12984588.5,
-      "abs_diff": 0.003,
+      "value_a": 13398800.33,
+      "value_b": 13398800.33,
+      "abs_diff": 0.0004,
       "tolerance": 0.1,
       "status": "PASS"
     },
     {
       "check_id": "R8b",
       "description": "Sum of city night CM = SQL UE1 Night CM",
-      "value_a": -714893.05,
-      "value_b": -714893.05,
-      "abs_diff": 0.0012,
+      "value_a": -631513.43,
+      "value_b": -631513.43,
+      "abs_diff": 0.0004,
       "tolerance": 0.1,
       "status": "PASS"
     },
     {
       "check_id": "R8c",
       "description": "Sum of hourly CM = Total post-launch CM",
-      "value_a": 12984588.5,
-      "value_b": 12984588.5,
+      "value_a": 13398800.33,
+      "value_b": 13398800.33,
       "abs_diff": 0.0,
       "tolerance": 0.1,
       "status": "PASS"
@@ -187,8 +187,8 @@
     {
       "check_id": "R11",
       "description": "Independent CM formula = stored FACT_ORDERS contribution_margin",
-      "value_a": 12984588.5,
-      "value_b": 12984588.5,
+      "value_a": 13398800.33,
+      "value_b": 13398800.33,
       "abs_diff": 0.0,
       "tolerance": 0.05,
       "status": "PASS"

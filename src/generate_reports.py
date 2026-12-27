@@ -176,7 +176,7 @@ def build_cfo_memo(data: dict) -> Path:
     story.append(_callout(
         "<b>1. DECISION: CONTINUE WITH MODIFICATIONS</b>  —  Do <u>not</u> discontinue Night Owl outright, and do <u>not</u> keep subsidizing free delivery across all 4 cities. "
         "<b>Immediately (a) eliminate free night delivery (reinstate ₹25 fee) and (b) pause night ops in Gurugram & Hyderabad</b> while operating Bengaluru & Mumbai as lean night hubs. "
-        "If orders hold, BLR + MUM at a ₹25 fee move from <b>-₹1.57L</b> to <b>+₹0.98L</b> (best case). With a 10% order drop they stay near <b>-₹0.15L</b>. Hub consolidation (up to <b>+₹6.13L</b>) is untested.",
+        "If orders hold, BLR + MUM at a ₹25 fee move from <b>-₹1.02L</b> to <b>+₹1.54L</b> (best case). With a 10% order drop they still make about <b>+₹0.35L</b>. Hub consolidation (up to <b>+₹6.69L</b>) is untested.",
         bg=GREEN_BG, accent=EMERALD, width=W, pad=6,
     ))
     story.append(Spacer(1, 6))
@@ -186,8 +186,8 @@ def build_cfo_memo(data: dict) -> Path:
     d_po = ue["financial_summary"]["day"]["per_order"]
     kpi_tbl = Table(
         [[
-            Paragraph("<b><font size='11' color='#DC2626'>-₹7.15 L</font></b><br/>8-Wk Night CM<br/>(-₹24.36/ord vs Day +₹94.88)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
-            Paragraph("<b><font size='11' color='#D97706'>78% Loss</font></b><br/>GUR + HYD Share<br/>(-₹5.57L at ~23 ord/sn)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
+            Paragraph("<b><font size='11' color='#DC2626'>-₹6.32 L</font></b><br/>8-Wk Night CM<br/>(-₹21.52/ord vs Day +₹97.17)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
+            Paragraph("<b><font size='11' color='#D97706'>84% Loss</font></b><br/>GUR + HYD Share<br/>(-₹5.29L at ~23 ord/sn)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
             Paragraph("<b><font size='11' color='#DC2626'>+36.6% → 0%</font></b><br/>Free-Del Lift Decay<br/>(W1→W8, p=0.994 in W8)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
             Paragraph("<b><font size='11' color='#059669'>85.7%</font></b><br/>Night Repeat Rate<br/>(7,687 / 8,968 buyers)", ParagraphStyle("k", fontName="DVS", fontSize=6.6, leading=9.2, alignment=TA_CENTER, textColor=NAVY)),
         ]],
@@ -206,12 +206,12 @@ def build_cfo_memo(data: dict) -> Path:
     # 2. Three Strongest Pieces of Evidence
     story.append(Paragraph("<b>2. THREE STRONGEST PIECES OF EVIDENCE</b>", ParagraphStyle("sh", fontName="DVS-Bold", fontSize=8.6, textColor=NAVY, spaceAfter=2)))
     ev = [
-        ("<b>Contribution Margin vs Day:</b> Every night order earns <b>+₹45.87 before fixed overhead</b> (₹110.87 net rev − ₹58 rider − ₹7 packaging), "
-         "but ₹2,300/store-night fixed cost across 896 eligible store-nights (₹20.61L, or ₹70.23/order) drives Night CM to <b>-₹24.36/order</b> (pre-refund: -₹21.52) vs Day <b>+₹94.88/order</b>. "
-         "Break-even requires <b>50.1 ord/store-night</b> (current mix) or <b>38.9 ord/store-night</b> at ₹25 fee — cleared only by Bengaluru (45.0) and Mumbai (40.1). Note: CM ≠ company operating profit (excludes central G&A/tech)."),
+        ("<b>Contribution Margin vs Day:</b> Every night order earns <b>+₹48.71 before fixed overhead</b> (₹113.71 net rev − ₹58 rider − ₹7 packaging), "
+         "but ₹2,300/store-night fixed cost across 896 eligible store-nights (₹20.61L, or ₹70.23/order) drives Night CM to <b>-₹21.52/order</b> (refund-adjusted: -₹24.36) vs Day <b>+₹97.17/order</b>. "
+         "Break-even requires <b>47.2 ord/store-night</b> (current mix) or <b>37.1 ord/store-night</b> at a ₹25 fee. Only Bengaluru (45.0) and Mumbai (40.1) clear the ₹25-fee level. Note: CM ≠ company operating profit (excludes central G&amp;A/tech)."),
         ("<b>Free-Delivery Experiment (ITT, n=42,000):</b> Free delivery lifted night orders/user by <b>+14.85% overall</b> (0.7467 vs 0.6501, p=1.66e-10), "
          "<b>but decayed monotonically from +36.57% in W1 to -0.03% in W8 (p=0.994; slope -4.26 pp/wk, R²=0.81)</b> while Control held flat (~0.082 ord/user/wk). "
-         "Total CM fell by <b>-₹14.45/user</b> (95% CI [-₹20.53, -₹8.52], p=3.9e-6) and Free Delivery accounted for <b>79% (-₹5.63L)</b> of total night CM loss."),
+         "Total CM fell by <b>-₹14.16/user</b> (95% CI [-₹20.42, -₹8.13], p=8.4e-6) and Free Delivery accounted for <b>82% (-₹5.19L)</b> of total night CM loss."),
         ("<b>Repeat Behaviour & No Daytime Halo:</b> Genuine night habit exists — <b>85.72% repeat rate</b> (7,687/8,968 night buyers placed ≥2 orders), with W9 cohort retention staying >30% through W+7. "
          "However, night users order the <u>exact same</u> volume during daytime as non-night users (<b>3.44 vs 3.44 orders</b>, p=0.97, observational). Night Owl is a standalone niche, not a daytime growth engine."),
     ]
@@ -227,7 +227,7 @@ def build_cfo_memo(data: dict) -> Path:
     fin_data = [
         ["Component", "Night (29,343)", "Night / Ord", "Day (144,383)", "Day / Ord", "Total (173,726)"],
         ["Gross GMV", f"₹{nf['gross_gmv_inr']/1e5:.2f} L", f"₹{nf['per_order']['aov_inr']:.2f}", f"₹{df_['gross_gmv_inr']/1e5:.2f} L", f"₹{df_['per_order']['aov_inr']:.2f}", f"₹{tf['gross_gmv_inr']/1e5:.2f} L"],
-        ["Discounts + Refunds", f"₹{(nf['discounts_inr']+nf['refunds_inr'])/1e5:.2f} L", f"₹{nf['per_order']['discount_inr']+nf['per_order']['refund_inr']:.2f}", f"₹{(df_['discounts_inr']+df_['refunds_inr'])/1e5:.2f} L", f"₹{df_['per_order']['discount_inr']+df_['per_order']['refund_inr']:.2f}", f"₹{(tf['discounts_inr']+tf['refunds_inr'])/1e5:.2f} L"],
+        ["Discounts", f"₹{nf['discounts_inr']/1e5:.2f} L", f"₹{nf['per_order']['discount_inr']:.2f}", f"₹{df_['discounts_inr']/1e5:.2f} L", f"₹{df_['per_order']['discount_inr']:.2f}", f"₹{tf['discounts_inr']/1e5:.2f} L"],
         ["Net Goods Margin (22%)", f"₹{nf['net_goods_margin_inr']/1e5:.2f} L", f"₹{nf['per_order']['net_goods_margin_inr']:.2f}", f"₹{df_['net_goods_margin_inr']/1e5:.2f} L", f"₹{df_['per_order']['net_goods_margin_inr']:.2f}", f"₹{tf['net_goods_margin_inr']/1e5:.2f} L"],
         ["Delivery Fee Revenue*", f"₹{nf['delivery_fee_revenue_inr']/1e5:.2f} L", f"₹{nf['per_order']['delivery_fee_inr']:.2f}", f"₹{df_['delivery_fee_revenue_inr']/1e5:.2f} L", f"₹{df_['per_order']['delivery_fee_inr']:.2f}", f"₹{tf['delivery_fee_revenue_inr']/1e5:.2f} L"],
         ["Rider + Packaging Costs", f"-₹{(nf['rider_cost_inr']+nf['packaging_cost_inr'])/1e5:.2f} L", f"-₹{nf['per_order']['rider_cost_inr']+nf['per_order']['packaging_cost_inr']:.2f}", f"-₹{(df_['rider_cost_inr']+df_['packaging_cost_inr'])/1e5:.2f} L", f"-₹{df_['per_order']['rider_cost_inr']+df_['per_order']['packaging_cost_inr']:.2f}", f"-₹{(tf['rider_cost_inr']+tf['packaging_cost_inr'])/1e5:.2f} L"],
@@ -246,15 +246,15 @@ def build_cfo_memo(data: dict) -> Path:
     # 4 & 5 side by side: Risks | Recommended Next Steps
     risk_txt = (
         "<b>4. KEY RISKS & LIMITATIONS</b><br/>"
-        "• <b>Fee elasticity:</b> Reinstating ₹25 could drop volume ~5–15%; a -10% drop pushes BLR+MUM slightly negative (-₹14.7K) unless hubs consolidate.<br/>"
+        "• <b>Fee elasticity:</b> Reinstating ₹25 could drop volume ~5–15%; at -10% BLR+MUM stay positive (+₹35K), but the margin for error is thin.<br/>"
         "• <b>Short horizon:</b> Only 8 post-launch weeks; no annual seasonality or holiday effects observed.<br/>"
         "• <b>Overhead & cost shocks:</b> +₹10/order night rider inflation adds -₹2.93L loss across 4 cities.<br/>"
-        "• <b>CM ≠ Profit:</b> Excludes tech, marketing, corporate G&A, and working capital."
+        "• <b>CM ≠ Profit:</b> Excludes tech, marketing, corporate G&amp;A, and working capital."
     )
     next_txt = (
         "<b>5. RECOMMENDED NEXT STEPS (90-DAY PLAN)</b><br/>"
         "1. <b>Day 1:</b> Sunset blanket free night delivery; charge ₹25 fee (or ₹29–35 test for carts &lt;₹400).<br/>"
-        "2. <b>Week 2:</b> Pause GUR & HYD night ops (saves ₹5.57L / 8 wks) until pilot demand exceeds 40 ord/sn.<br/>"
+        "2. <b>Week 2:</b> Pause GUR & HYD night ops (saves ₹5.29L / 8 wks) until pilot demand exceeds 40 ord/sn.<br/>"
         "3. <b>Week 4:</b> Pilot hub consolidation (2 night dark stores/city in BLR & MUM) preserving 15-min SLA.<br/>"
         "4. <b>Day 60–90:</b> Gate further expansion on ≥+₹10 CM/order sustained over 8 consecutive weeks."
     )
@@ -346,9 +346,9 @@ def build_final_report(data: dict) -> Path:
     story.append(Spacer(1, 1.8 * cm))
     story.append(_callout(
         "<b>EXECUTIVE RECOMMENDATION: CONTINUE WITH MODIFICATIONS</b><br/>"
-        "Both CFO and Growth are partially right — Night Owl retains loyal repeat customers (<b>85.7%</b>), but burns <b>-₹7.15 Lakh</b> in 8 weeks "
-        "due to (1) low-density cities (Gurugram &amp; Hyderabad = 78% of losses) and (2) an unprofitable free-delivery subsidy whose +14.85% lift completely vanishes by Week 8 (-0.03%, p=0.994). "
-        "Reinstating the ₹25 delivery fee and pausing GUR/HYD turns Bengaluru &amp; Mumbai contribution-margin positive (+₹98K hypothetical; +₹6.13L with hub consolidation).",
+        "Both CFO and Growth are partially right — Night Owl retains loyal repeat customers (<b>85.7%</b>), but burns <b>-₹6.32 Lakh</b> in 8 weeks "
+        "due to (1) low-density cities (Gurugram &amp; Hyderabad = 84% of losses) and (2) an unprofitable free-delivery subsidy whose +14.85% lift completely vanishes by Week 8 (-0.03%, p=0.994). "
+        "Reinstating the ₹25 delivery fee and pausing GUR/HYD turns Bengaluru &amp; Mumbai contribution-margin positive (+₹1.54L hypothetical; +₹6.69L with hub consolidation).",
         bg=BLUE_BG, accent=BLUE, width=W, pad=10,
     ))
     story.append(PageBreak())
@@ -363,9 +363,9 @@ def build_final_report(data: dict) -> Path:
         st["body"],
     ))
     exec_bullets = [
-        "<b>Profitability:</b> Night orders generate <b>+₹45.87/order pre-overhead CM</b>, but ₹2,300/store-night fixed cost (896 eligible store-nights = ₹20.61L, ₹70.23/order) pushes overall Night CM to <b>-₹24.36/order (-₹7,14,893 total; -₹21.52 pre-refund)</b> versus Day <b>+₹94.88/order (+₹1.37 Cr)</b>.",
-        "<b>City Concentration:</b> <b>Hyderabad (-₹54.67/order, -₹2.77L)</b> and <b>Gurugram (-₹53.49/order, -₹2.80L)</b> drive 78% of night losses at ~23 orders/store-night. Bengaluru (-₹4.69/order, 45.0 ord/sn) and Mumbai (-₹12.34/order, 40.1 ord/sn) sit near break-even (50.1 current mix; 38.9 at ₹25 fee).",
-        "<b>Experiment &amp; Novelty Effect:</b> Primary ITT lift is <b>+14.85%</b> (0.7467 vs 0.6501 night orders/user, p=1.66e-10). However, weekly lift decays linearly from <b>+36.57% (W1) to -0.03% (W8, p=0.994)</b> — a classic novelty effect (slope -4.26 pp/wk, R²=0.81). Free delivery lowers total CM by <b>-₹14.45/user</b> (p=3.9e-6) and drives 79% (-₹5.63L) of night CM losses.",
+        "<b>Profitability:</b> Night orders generate <b>+₹48.71/order pre-overhead CM</b>, but ₹2,300/store-night fixed cost (896 eligible store-nights = ₹20.61L, ₹70.23/order) pushes overall Night CM to <b>-₹21.52/order (-₹6,31,513 total; -₹24.36 refund-adjusted)</b> versus Day <b>+₹97.17/order (+₹1.40 Cr)</b>.",
+        "<b>City Concentration:</b> <b>Hyderabad (-₹52.14/order, -₹2.64L)</b> and <b>Gurugram (-₹50.65/order, -₹2.65L)</b> drive 84% of night losses at ~23 orders/store-night. Bengaluru (-₹1.77/order, 45.0 ord/sn) and Mumbai (-₹9.41/order, 40.1 ord/sn) sit near break-even (47.2 current mix; 37.1 at ₹25 fee).",
+        "<b>Experiment &amp; Novelty Effect:</b> Primary ITT lift is <b>+14.85%</b> (0.7467 vs 0.6501 night orders/user, p=1.66e-10). However, weekly lift decays linearly from <b>+36.57% (W1) to -0.03% (W8, p=0.994)</b> — a classic novelty effect (slope -4.26 pp/wk, R²=0.81). Free delivery lowers total CM by <b>-₹14.16/user</b> (p=8.4e-6) and drives 82% (-₹5.19L) of night CM losses.",
         "<b>Customer Habit &amp; Spillover:</b> Night repeat rate is <b>85.72%</b> (7,687 / 8,968 night buyers placed ≥2 orders), yet night users show zero incremental daytime ordering (3.44 vs 3.44 day orders, p=0.97, observational).",
         "<b>Forecast:</b> Best backtested model (SES + Day-of-Week Seasonality, holdout MAPE = 3.15%) projects stable status-quo demand of ~<b>3,533 night orders/week</b> (95% PI: 3,315–3,751 by W20).",
     ]
@@ -421,9 +421,9 @@ def build_final_report(data: dict) -> Path:
         "<b>fact_refunds</b> (10,005 refunds linked to original order attributes), "
         "<b>fact_cancelled</b> (8,661), <b>fact_store_nights</b> (896 complete calendar rows = 16 night-enabled stores × 56 nights), "
         "<b>dim_customers</b> (42,000), <b>dim_stores</b> (28), <b>dim_riders</b> (240), <b>dim_experiment</b> (42,000), and <b>dim_rider_cost</b> (24 hours). "
-        "Under the dataset's refund-adjusted contribution margin model (Addendum C): "
-        "<i>Net Revenue = 0.22 × (GMV − Discount + Signed Refund GMV) + Delivery Fee; CM = Net Revenue − Rider Cost − ₹7 Packaging − Store-Night Overhead.</i> "
-        "We also report pre-refund sensitivity (`cost_sheet.json` literal formula) side by side. Note that zero-order store-nights are tracked explicitly as stranded fixed overhead; here all 896 store-nights recorded 10–66 orders (0 zero-order nights).",
+        "Contribution margin follows the formula in cost_sheet.json: "
+        "<i>Net Revenue = 0.22 × (GMV − Discount) + Delivery Fee; CM = Net Revenue − Rider Cost − ₹7 Packaging − Store-Night Overhead.</i> "
+        "We also report a refund-adjusted sensitivity (refunded margin reversed) side by side. Note that zero-order store-nights are tracked explicitly as stranded fixed overhead; here all 896 store-nights recorded 10–66 orders (0 zero-order nights).",
         st["body"],
     ))
     story.append(PageBreak())
@@ -437,8 +437,8 @@ def build_final_report(data: dict) -> Path:
         ["Q3", "Share of orders since launch that are night (%)", "16.89%", "29,343 night / 173,726 total post-launch delivered"],
         ["Q4", "Average order value (gross GMV) since launch", "Night: ₹475.08 | Day: ₹575.30", "Night baskets are ₹100.22 (-17.4%) smaller than Day"],
         ["Q5", "On-time % since launch (delivered ≤ promised)", "Night: 80.31% | Day: 66.58%", "Night uses 15-min SLA (avg 12.5m) vs Day 10-min (9.1m); 0 excluded"],
-        ["Q6", "Contribution margin / order since launch", "Night: -₹24.36 (pre-ref -₹21.52)\nDay: +₹94.88 (pre-ref +₹97.17)", "Includes full ₹20.61L store-night overhead (896 × ₹2,300)"],
-        ["Q7", "City with most negative CM per night order", "Hyderabad: -₹54.67 / order", "Rank worst→best: HYD -₹54.67, GUR -₹53.49, MUM -₹12.34, BLR -₹4.69"],
+        ["Q6", "Contribution margin / order since launch", "Night: -₹21.52 (refund-adj -₹24.36)\nDay: +₹97.17 (refund-adj +₹94.88)", "Includes full ₹20.61L store-night overhead (896 × ₹2,300)"],
+        ["Q7", "City with most negative CM per night order", "Hyderabad: -₹52.14 / order", "Rank worst→best: HYD -₹52.14, GUR -₹50.65, MUM -₹9.41, BLR -₹1.77"],
         ["Q8", "Night repeat rate (≥2 / ≥1 night buyer)", "85.72%", "7,687 repeat / 8,968 night buyers (avg 3.27 orders/buyer)"],
         ["Q9", "Refund rate (refunded GMV / gross GMV)", "Night: 2.72% | Day: 1.81%", "Attributed to original order cohort (4,303 cross night/day)"],
         ["Q10", "Duplicate order rows removed", "3,702", "3,477 DEL + 123 REF + 102 CAN; 0 normalized conflicts"],
@@ -456,6 +456,13 @@ def build_final_report(data: dict) -> Path:
                 Paragraph(f"<b>{qid}</b> ({sql_res[qid]['file']})", ParagraphStyle("qt", fontName="DVS-Bold", fontSize=7.0, textColor=BLUE, spaceBefore=3, spaceAfter=1)),
                 Preformatted(sql_txt, st["sql"]),
             ]))
+    raw_sql = (Path(__file__).resolve().parents[1] / "sql" / "00_raw_audit.sql").read_text(encoding="utf-8")
+    for qid, block in zip(["Q10", "Q11"], [b for b in raw_sql.split(";") if "SELECT" in b]):
+        body = block[block.index("SELECT"):].strip()
+        story.append(KeepTogether([
+            Paragraph(f"<b>{qid}</b> (00_raw_audit.sql, run on the raw orders.csv)", ParagraphStyle("qt", fontName="DVS-Bold", fontSize=7.0, textColor=BLUE, spaceBefore=3, spaceAfter=1)),
+            Preformatted(body, st["sql"]),
+        ]))
     story.append(Paragraph(
         "<b>Note on Q10 &amp; Q11:</b> Duplicate count (3,702) and UTC-stamped raw row count (102,224) are computed directly on the raw pre-deduplication dataset in `src/data_cleaning.py` and logged in `audit/pipeline_summary.json` and `audit/duplicate_orders_audit.csv`. Post-cleaning delivered orders retaining `is_utc_raw=True` total 94,603.",
         st["body_tight"],
@@ -464,7 +471,7 @@ def build_final_report(data: dict) -> Path:
 
     # ---------------- 8–10. UNIT ECONOMICS, CITY, HOUR ----------------
     story.append(Paragraph("8. Unit Economics &amp; Financial Reconciliation", st["h1"]))
-    add_fig("fig1_night_waterfall.png", "Figure 2: Per-order night contribution margin waterfall. Fixed store-night overhead (₹70.23/order) turns +₹45.87 pre-OH CM into -₹24.36 final CM.", aspect=0.42)
+    add_fig("fig1_night_waterfall.png", "Figure 2: Per-order night contribution margin waterfall. Fixed store-night overhead (₹70.23/order) turns +₹48.71 pre-OH CM into -₹21.52 final CM.", aspect=0.42)
 
     nf, df_, tf = ue["financial_summary"]["night"], ue["financial_summary"]["day"], ue["financial_summary"]["total"]
     rec_rows = [
@@ -479,7 +486,7 @@ def build_final_report(data: dict) -> Path:
         ["Packaging Cost (₹7/order)", f"-₹{nf['packaging_cost_inr']:,.2f}", f"-₹{df_['packaging_cost_inr']:,.2f}", f"-₹{tf['packaging_cost_inr']:,.2f}"],
         ["Night-Store Overhead (896 × ₹2,300)", f"-₹{nf['store_night_overhead_inr']:,.2f}", "₹0.00", f"-₹{tf['store_night_overhead_inr']:,.2f}"],
         ["Total Contribution Margin (Post-Refund)", f"₹{nf['total_cm_inr']:,.2f}", f"₹{df_['total_cm_inr']:,.2f}", f"₹{tf['total_cm_inr']:,.2f}"],
-        ["CM / Order (Post-Refund | Pre-Refund)", f"-₹24.36 | -₹21.52", f"₹94.88 | ₹97.17", f"₹74.74 | ₹77.13"],
+        ["CM / Order (Cost sheet | Refund-adjusted)", f"-₹21.52 | -₹24.36", f"₹97.17 | ₹94.88", f"₹77.13 | ₹74.74"],
     ]
     story.append(_styled_table(rec_rows, [W * 0.40, W * 0.20, W * 0.20, W * 0.20], {1, 2, 3}, font_size=6.8, pad=2.8))
     story.append(Spacer(1, 5))
@@ -490,7 +497,7 @@ def build_final_report(data: dict) -> Path:
     ))
 
     story.append(Paragraph("9. City-wise Profitability &amp; Break-Even Analysis", st["h1"]))
-    add_fig("fig2_city_economics.png", "Figure 3: All 4 cities lose money under the blended free-delivery mix, but Bengaluru and Mumbai clear the ₹25-fee break-even threshold (38.9 ord/store-night).", aspect=0.39)
+    add_fig("fig2_city_economics.png", "Figure 3: All 4 cities lose money under the blended free-delivery mix, but Bengaluru and Mumbai clear the ₹25-fee break-even threshold (37.1 ord/store-night).", aspect=0.39)
 
     c_tbl = [["City", "Night Ord", "Ord/SN", "Overhead/Ord", "CM/Ord (₹)", "Total CM (₹)", "BE (Mix)", "BE (₹25)", "Hyp. CM @ ₹25"]]
     for r in ue["city_night_ue"]:
@@ -512,7 +519,7 @@ def build_final_report(data: dict) -> Path:
     story.append(_styled_table(vc_tbl, [W * 0.19, W * 0.14, W * 0.14, W * 0.20, W * 0.17, W * 0.16], {1, 2, 3, 4, 5}, font_size=6.7, pad=2.6))
     story.append(Spacer(1, 4))
     story.append(Paragraph("<b>Sensitivity Scenarios (Hypothetical — NOT Observed Results):</b>", st["h2"]))
-    add_fig("fig9_sensitivity.png", "Figure 5: Pausing Gurugram & Hyderabad and reinstating the ₹25 delivery fee turns BLR+MUM profitable (+₹98K; +₹6.13L with 2-hub consolidation).", aspect=0.43)
+    add_fig("fig9_sensitivity.png", "Figure 5: Pausing Gurugram & Hyderabad and reinstating the ₹25 delivery fee turns BLR+MUM profitable (+₹1.54L; +₹6.69L with 2-hub consolidation).", aspect=0.43)
     story.append(PageBreak())
 
     # ---------------- 11–13. EXPERIMENT, SIGNIFICANCE, NOVELTY ----------------
@@ -538,9 +545,9 @@ def build_final_report(data: dict) -> Path:
         ap = "—" if r["p_value_holm_adjusted"] is None else (f"{r['p_value_holm_adjusted']:.2e}" if r["p_value_holm_adjusted"] < 0.001 else f"{r['p_value_holm_adjusted']:.4f}")
         out_tbl.append([r["metric"], r["role"].replace("Exploratory (Conditional)", "Cond."), f"{r['treatment']:.4f}" if abs(r["treatment"]) < 10 else f"{r['treatment']:.2f}", f"{r['control']:.4f}" if abs(r["control"]) < 10 else f"{r['control']:.2f}", lift_s, f"[{r['ci_95_low']:.3f}, {r['ci_95_high']:.3f}]" if abs(r["ci_95_low"]) < 10 else f"[{r['ci_95_low']:.2f}, {r['ci_95_high']:.2f}]", pv, ap])
     story.append(_styled_table(out_tbl, [W * 0.28, W * 0.09, W * 0.095, W * 0.09, W * 0.10, W * 0.165, W * 0.09, W * 0.09], {2, 3, 4, 5, 6, 7}, font_size=6.0, pad=2.5))
-    story.append(Paragraph("*Night CM/user uses negative control base (-₹7.26), so percentage lift is misleading; absolute loss worsened by -₹19.43/user (3.7× larger loss). Conditional AOV and conditional repeat rate are subject to selection bias.", ParagraphStyle("fn2", fontName="DVS-Oblique", fontSize=6.3, textColor=SLATE, spaceBefore=2, spaceAfter=4)))
+    story.append(Paragraph("*Night CM/user uses negative control base (-₹5.41), so percentage lift is misleading; absolute loss worsened by -₹19.17/user (4.5× larger loss). Conditional AOV and conditional repeat rate are subject to selection bias.", ParagraphStyle("fn2", fontName="DVS-Oblique", fontSize=6.3, textColor=SLATE, spaceBefore=2, spaceAfter=4)))
 
-    add_fig("fig5_experiment_economics.png", "Figure 6: Free delivery earns only ₹34.43 pre-overhead CM/order vs ₹59.13 in Control — accounting for ₹5.63L (79%) of the total 8-week night loss.", aspect=0.37)
+    add_fig("fig5_experiment_economics.png", "Figure 6: Free delivery earns only ₹37.26 pre-overhead CM/order vs ₹61.99 in Control — accounting for ₹5.19L (82%) of the total 8-week night loss.", aspect=0.37)
 
     story.append(PageBreak())
     story.append(Paragraph("13. Novelty Effect Analysis (Weeks 9–16)", st["h1"]))
@@ -581,10 +588,10 @@ def build_final_report(data: dict) -> Path:
     story.append(Paragraph("16. Key Findings, 17. Risks &amp; 18. Final Recommendation", st["h1"]))
     findings = [
         "1. <b>Fix data hygiene before decisions:</b> Unconverted UTC timestamps misclassify 17,710 rows; naive refund timestamps misattribute 4,303 cross-boundary refunds.",
-        "2. <b>Fixed overhead dominates night losses:</b> Variable economics are healthy (+₹45.87/order pre-OH), but ₹2,300/store-night creates a steep volume threshold (50.1 ord/sn blended; 38.9 at ₹25 fee).",
+        "2. <b>Fixed overhead dominates night losses:</b> Variable economics are healthy (+₹48.71/order pre-OH), but ₹2,300/store-night creates a steep volume threshold (47.2 ord/sn blended; 37.1 at ₹25 fee).",
         "3. <b>Scale disparity is massive:</b> BLR (45.0) &amp; MUM (40.1) are nearly 2× the order density of GUR (23.4) &amp; HYD (22.6).",
-        "4. <b>Free delivery failed the ROI test:</b> Headline +14.85% lift fades to -0.03% by W8 while destroying -₹14.45 CM/user.",
-        "5. <b>Recommendation — Continue with Modifications:</b> End free delivery, pause GUR &amp; HYD night operations, and pilot 2 consolidated night dark stores/city in BLR &amp; MUM (hypothetical +₹6.13L CM over 8 weeks). Revisit GUR/HYD only when demand clears 40 ord/store-night without subsidies.",
+        "4. <b>Free delivery failed the ROI test:</b> Headline +14.85% lift fades to -0.03% by W8 while destroying -₹14.16 CM/user.",
+        "5. <b>Recommendation — Continue with Modifications:</b> End free delivery, pause GUR &amp; HYD night operations, and pilot 2 consolidated night dark stores/city in BLR &amp; MUM (hypothetical +₹6.69L CM over 8 weeks). Revisit GUR/HYD only when demand clears 40 ord/store-night without subsidies.",
     ]
     for f in findings:
         story.append(Paragraph(f, st["bullet"], bulletText=""))
@@ -593,8 +600,9 @@ def build_final_report(data: dict) -> Path:
     story.append(Paragraph("19. Responsible AI Judgment &amp; Validation Log", st["h1"]))
     ai_txt = [
         "<b>Where AI Helped:</b> Accelerated drafting modular DuckDB SQL queries, scaffolding vectorized customer-level bootstrap code, creating Matplotlib/Plotly visual styling, and structuring ReportLab PDF layouts.",
-        "<b>How Outputs Were Validated:</b> Every SQL metric was independently cross-checked in Pandas (`src/validation.py`: 23/23 automated checks passed with ≤₹0.10 rounding tolerance). All 3,702 duplicate groups were audited post-normalization (`audit/duplicate_orders_audit.csv`), timestamps were manually inspected across `app` vs `legacy_pos`, and all 6 Streamlit pages passed automated `AppTest` checks.",
-        "<b>One Real AI-Generated Mistake Caught &amp; Corrected:</b> During initial development, our code computed <i>relative percentage lift</i> uniformly as `(Treatment − Control) / Control × 100` for every experiment metric — and reported <b>+267.53% lift</b> for `night_cm_per_user` (Control = -₹7.26, Treatment = -₹26.69)! That happened because dividing a negative difference (-₹19.43) by a negative baseline (-₹7.26) produces a misleading positive percentage that looks like a huge win to a casual reader. We caught it during output review, updated `experiment_analysis.py` to suppress `% lift` whenever `control &lt;= 0`, and reported the exact dollar deterioration (-₹19.43/user, 3.7× larger loss). Similarly, a rounding shortcut in the baseline sensitivity scenario produced a ₹67 discrepancy vs SQL UE1, which we fixed to reconcile to the exact rupee (-₹714,893.05).",
+        "<b>How Outputs Were Validated:</b> Every SQL metric was independently cross-checked in Pandas (`src/validation.py`: 23/23 automated checks passed with ≤₹0.10 rounding tolerance). All 3,702 duplicate groups were audited post-normalization (`audit/duplicate_orders_audit.csv`), timestamps were manually inspected across `app` vs `legacy_pos`, and all 9 Streamlit pages passed automated `AppTest` checks.",
+        "<b>Where AI Was Wrong (the biggest one):</b> The AI-built margin model also deducted 22% of refunded GMV from net revenue. cost_sheet.json defines net revenue as 22% of (GMV − discount) + delivery fee, with no refund term. Recomputing all 12 answers from the raw CSVs without the project code exposed it: night CM per order is -₹21.52, not -₹24.36 (day +₹97.17, not +₹94.88). The specified formula is now the headline and the refund-adjusted figure is a labelled sensitivity.",
+        "<b>A Second AI Mistake Caught &amp; Corrected:</b> During initial development, our code computed <i>relative percentage lift</i> uniformly as `(Treatment − Control) / Control × 100` for every experiment metric — and reported <b>a large positive lift</b> for `night_cm_per_user` (Control = -₹5.41, Treatment = -₹24.58)! That happened because dividing a negative difference (-₹19.17) by a negative baseline (-₹5.41) produces a misleading positive percentage that looks like a huge win to a casual reader. We caught it during output review, updated `experiment_analysis.py` to suppress `% lift` whenever `control &lt;= 0`, and reported the exact dollar deterioration (-₹19.17/user, 4.5× larger loss).",
     ]
     for a in ai_txt:
         story.append(Paragraph(a, st["bullet"], bulletText="•"))
@@ -607,7 +615,7 @@ def build_final_report(data: dict) -> Path:
         ["Since Launch", "Orders placed on or after 28 Sep 2026, 00:00 IST (Weeks 9–16; 56 exact nights)."],
         ["Net GMV", "Delivered Gross GMV − Positive Refund GMV (equivalently GMV + Signed Refund GMV)."],
         ["Refund Rate", "Positive Refunded GMV ÷ Original Gross GMV × 100, grouped by original order cohort."],
-        ["Net Revenue (Primary)", "22% × (GMV − Discount + Signed Refund GMV) + Original Delivery Fee Revenue."],
+        ["Net Revenue (Primary)", "22% × (GMV − Discount) + Original Delivery Fee Revenue."],
         ["Contribution Margin", "Net Revenue − Rider Cost (hourly) − ₹7 Packaging − Store-Night Overhead (₹2,300 × eligible nights)."],
         ["Intention-to-Treat (ITT)", "All 42,000 assigned users analyzed in original assigned arm, including zero-order users."],
         ["Reconciliation Gate", f"{recon['passed']} / {recon['total_checks']} automated assertions PASSED (see reports/reconciliation_audit.csv)."],

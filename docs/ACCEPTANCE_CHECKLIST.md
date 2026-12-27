@@ -2,7 +2,7 @@
 
 Status key: **Done** = implemented and checked. **Done (adapted)** = implemented in a different form from the spec's suggestion, with the reason given. **Needs you** = the step can only be done by the project owner.
 
-Last checked: 27 Dec 2026, after the full pipeline rebuild (23/23 reconciliation checks pass, 47 tests pass).
+Last checked: 27 Dec 2026, after the full pipeline rebuild (23/23 reconciliation checks pass, 56 tests pass).
 
 ## Data and analytics
 
@@ -25,7 +25,7 @@ Last checked: 27 Dec 2026, after the full pipeline rebuild (23/23 reconciliation
 
 | Item | Status | Evidence |
 |---|---|---|
-| Goods margin correct | Done | 22% of (GMV − discount + signed refunds). Refund treatment documented; the spec's literal pre-refund figure is reported alongside. |
+| Goods margin correct | Done | 22% of (GMV − discount), as in cost_sheet.json. A refund-adjusted figure is reported alongside as a sensitivity. |
 | Delivery fee treatment documented | Done | Walkthrough section 2 |
 | Rider cost correct | Done | Hourly rider cost from `cost_rider_by_hour.csv` |
 | Packaging cost correct | Done | ₹7 per delivered order |
@@ -46,7 +46,7 @@ Last checked: 27 Dec 2026, after the full pipeline rebuild (23/23 reconciliation
 | Confidence intervals | Done | Customer-level bootstrap, 5,000 resamples, seed 42. Every outcome has a CI; tests check each contains its estimate. |
 | Statistical significance | Done | p-values reported; Holm-adjusted for secondary outcomes |
 | Novelty analysis | Done | Weekly lift falls from +36.6% (W1) to −0.03% (W8) |
-| Profitability impact | Done | Contribution margin per assigned user: −₹14.45 (95% CI −₹20.53 to −₹8.52) |
+| Profitability impact | Done | Contribution margin per assigned user: −₹14.16 (95% CI −₹20.42 to −₹8.13) |
 
 ## Product and UI/UX
 
@@ -73,7 +73,7 @@ Last checked: 27 Dec 2026, after the full pipeline rebuild (23/23 reconciliation
 |---|---|---|
 | Modular code | Done (adapted) | Cleaning, economics, experiment, forecast, validation and dashboard are separate modules. The spec's subfolder layout (`src/ingestion/`, `src/cleaning/`, …) was not applied, because moving files would break existing imports and the spec asks to adapt to the existing project. |
 | Caching | Done | `st.cache_data` on data loading |
-| Tests | Done | 47 tests: data quality, metrics, unit economics, store-nights, refunds, experiment and dashboard pages |
+| Tests | Done | 56 tests: data quality, metrics, unit economics, store-nights, refunds, experiment and dashboard pages |
 | Reproducible pipeline | Done | `python -m src.run_pipeline` rebuilds everything and ends with 23/23 checks passing |
 | Dependencies justified | Done | `requirements.txt` (pypdf added for the report merge) |
 

@@ -84,10 +84,9 @@ order_agg AS (
         SUM(discount) AS discounts,
         SUM(refund_amount) AS refunds,
         SUM(delivery_fee) AS delivery_fees,
-        SUM(net_goods_margin) AS net_goods_margin_post_refund,
-        SUM(gross_margin_before_refund) AS net_goods_margin_pre_refund,
-        SUM(net_revenue) AS net_revenue_post_refund,
-        SUM(net_revenue_pre_refund) AS net_revenue_pre_refund,
+        SUM(net_goods_margin) AS net_goods_margin,
+        SUM(net_revenue) AS net_revenue,
+        SUM(net_revenue_after_refund) AS net_revenue_after_refund,
         SUM(rider_cost) AS rider_cost,
         SUM(packaging_cost) AS packaging_cost
     FROM fact_orders
@@ -97,7 +96,7 @@ order_agg AS (
 SELECT
     o.order_type,
     o.delivered_orders,
-    ROUND(o.net_revenue_post_refund / o.delivered_orders, 2) AS net_revenue_per_order_inr,
+    ROUND(o.net_revenue / o.delivered_orders, 2) AS net_revenue_per_order_inr,
     ROUND(o.rider_cost / o.delivered_orders, 2) AS rider_cost_per_order_inr,
     ROUND(o.packaging_cost / o.delivered_orders, 2) AS packaging_cost_per_order_inr,
     ROUND(
@@ -105,22 +104,22 @@ SELECT
         2
     ) AS store_night_cost_per_order_inr,
     ROUND(
-        (o.net_revenue_post_refund - o.rider_cost - o.packaging_cost
+        (o.net_revenue - o.rider_cost - o.packaging_cost
          - CASE WHEN o.order_type = 'Night' THEN s.total_store_night_overhead ELSE 0 END)
         / o.delivered_orders,
         2
-    ) AS cm_per_order_post_refund_inr,
+    ) AS cm_per_order_inr,
     ROUND(
-        (o.net_revenue_pre_refund - o.rider_cost - o.packaging_cost
+        (o.net_revenue_after_refund - o.rider_cost - o.packaging_cost
          - CASE WHEN o.order_type = 'Night' THEN s.total_store_night_overhead ELSE 0 END)
         / o.delivered_orders,
         2
-    ) AS cm_per_order_pre_refund_sensitivity_inr,
+    ) AS cm_per_order_after_refund_sensitivity_inr,
     ROUND(
-        o.net_revenue_post_refund - o.rider_cost - o.packaging_cost
+        o.net_revenue - o.rider_cost - o.packaging_cost
         - CASE WHEN o.order_type = 'Night' THEN s.total_store_night_overhead ELSE 0 END,
         2
-    ) AS total_cm_post_refund_inr
+    ) AS total_cm_inr
 FROM order_agg o
 CROSS JOIN store_night_totals s
 ORDER BY o.order_type DESC;
@@ -137,7 +136,7 @@ city_night AS (
         COUNT(*) AS night_orders,
         SUM(gmv) AS gross_gmv,
         SUM(net_revenue) AS net_revenue,
-        SUM(net_revenue_pre_refund) AS net_revenue_pre_refund,
+        SUM(net_revenue_after_refund) AS net_revenue_after_refund,
         SUM(rider_cost) AS rider_cost,
         SUM(packaging_cost) AS packaging_cost
     FROM fact_orders
@@ -159,9 +158,9 @@ SELECT
         2
     ) AS cm_per_night_order_inr,
     ROUND(
-        (n.net_revenue_pre_refund - n.rider_cost - n.packaging_cost - o.city_store_night_overhead) / n.night_orders,
+        (n.net_revenue_after_refund - n.rider_cost - n.packaging_cost - o.city_store_night_overhead) / n.night_orders,
         2
-    ) AS cm_per_night_order_pre_refund_inr,
+    ) AS cm_per_night_order_after_refund_inr,
     ROUND(
         n.net_revenue - n.rider_cost - n.packaging_cost - o.city_store_night_overhead,
         2

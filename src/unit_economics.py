@@ -42,7 +42,7 @@ def run_unit_economics() -> Dict[str, object]:
         overhead = float(df["store_night_cost"].sum())
         cm_pre_store = float(df["contribution_margin_pre_store"].sum())
         cm = float(df["contribution_margin"].sum())
-        cm_pre_refund = float(df["contribution_margin_pre_refund"].sum())
+        cm_after_refund = float(df["contribution_margin_after_refund"].sum())
         return {
             "segment": label,
             "delivered_orders": n,
@@ -58,7 +58,7 @@ def run_unit_economics() -> Dict[str, object]:
             "store_night_overhead_inr": round(overhead, 2),
             "cm_pre_store_inr": round(cm_pre_store, 2),
             "total_cm_inr": round(cm, 2),
-            "total_cm_pre_refund_inr": round(cm_pre_refund, 2),
+            "total_cm_after_refund_inr": round(cm_after_refund, 2),
             "per_order": {
                 "aov_inr": round(gross_gmv / n, 2),
                 "discount_inr": round(discounts / n, 2),
@@ -71,7 +71,7 @@ def run_unit_economics() -> Dict[str, object]:
                 "store_night_overhead_inr": round(overhead / n, 2),
                 "cm_pre_store_inr": round(cm_pre_store / n, 2),
                 "cm_inr": round(cm / n, 2),
-                "cm_pre_refund_inr": round(cm_pre_refund / n, 2),
+                "cm_after_refund_inr": round(cm_after_refund / n, 2),
             },
         }
 

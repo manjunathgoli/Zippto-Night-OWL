@@ -29,10 +29,10 @@ All numbers cover the eight post-launch weeks (28 Sep – 22 Nov 2026) and clean
 
 | Question | Answer from the data |
 |---|---|
-| Does night delivery make money? | **No, not after fixed costs.** Night orders lose **₹7.15 lakh** in contribution margin (**−₹24.36 per order**). Day orders earn **+₹94.88 per order**. |
-| Is it profitable before fixed costs? | **Yes, slightly.** Before the ₹2,300 nightly store cost, a night order earns **+₹45.87**. |
-| Where is the loss? | **Gurugram and Hyderabad** (about 23 orders per store-night, against about 50 needed to cover the fixed cost). Together they account for about **78%** of the night loss. |
-| Does free delivery help? | It lifts night orders per user (**+14.9% over eight weeks**), but the lift **fades from +36.6% in week 1 to about 0% in week 8**. Over the same period it leaves each user **₹14.45 worse off** in contribution margin. |
+| Does night delivery make money? | **No, not after fixed costs.** Night orders lose **₹6.32 lakh** in contribution margin (**−₹21.52 per order**). Day orders earn **+₹97.17 per order**. |
+| Is it profitable before fixed costs? | **Yes, slightly.** Before the ₹2,300 nightly store cost, a night order earns **+₹48.71**. |
+| Where is the loss? | **Gurugram and Hyderabad** (about 23 orders per store-night, against about 47 needed to cover the fixed cost). Together they account for about **84%** of the night loss. |
+| Does free delivery help? | It lifts night orders per user (**+14.9% over eight weeks**), but the lift **fades from +36.6% in week 1 to about 0% in week 8**. Over the same period it leaves each user **₹14.16 worse off** in contribution margin. |
 | Does night delivery create habits? | Night buyers repeat often: **85.7%** of night buyers ordered at least twice. But they buy the same amount during the day as other customers, so there is no sign of a daytime spillover. |
 | What should Zippto do? | **Optimise before expanding.** Stop the blanket free delivery, test a ₹25 fee first, and review Gurugram and Hyderabad. Do not expand night delivery yet. |
 
@@ -40,7 +40,7 @@ All numbers cover the eight post-launch weeks (28 Sep – 22 Nov 2026) and clean
 
 - **Contribution margin is not company profit.** It excludes salaries, technology, marketing and other overheads.
 - **The experiment ran for eight weeks**, and the free-delivery effect was still fading at the end. A longer test is needed before a permanent decision.
-- **The "₹25 fee would fix it" scenario depends on assumptions.** The best case (no drop in orders) gives +₹98K for Bengaluru and Mumbai. If orders fall by 10%, the same cities lose ₹14.7K. Treat it as a test to run, not a settled result.
+- **The "₹25 fee would fix it" scenario depends on assumptions.** The best case (no drop in orders) gives +₹1.54 lakh for Bengaluru and Mumbai. If orders fall by 10%, the same cities still make about ₹35K. Treat it as a test to run, not a settled result.
 
 ---
 
@@ -108,7 +108,7 @@ To stop the dashboard, press `Ctrl+C` in the terminal.
 pytest -q
 ```
 
-You should see all tests pass (37 at the time of writing). The tests check data cleaning, the metric calculations, the unit economics, the store-night rules, and that every dashboard page loads without errors.
+You should see all tests pass (56 at the time of writing). The tests check data cleaning, the metric calculations, the unit economics, the store-night rules, and that every dashboard page loads without errors.
 
 ### Option D: Rebuild everything from the raw data
 

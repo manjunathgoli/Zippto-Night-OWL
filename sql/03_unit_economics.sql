@@ -18,8 +18,8 @@ SELECT
     ROUND(SUM(store_night_cost), 2) AS store_night_overhead_inr,
     ROUND(SUM(contribution_margin), 2) AS total_cm_inr,
     ROUND(SUM(contribution_margin) / COUNT(*), 2) AS cm_per_order_inr,
-    ROUND(SUM(contribution_margin_pre_refund), 2) AS total_cm_pre_refund_inr,
-    ROUND(SUM(contribution_margin_pre_refund) / COUNT(*), 2) AS cm_per_order_pre_refund_inr
+    ROUND(SUM(contribution_margin_after_refund), 2) AS total_cm_after_refund_inr,
+    ROUND(SUM(contribution_margin_after_refund) / COUNT(*), 2) AS cm_per_order_after_refund_inr
 FROM fact_orders
 WHERE is_post_launch = TRUE
 GROUP BY ROLLUP (order_type)

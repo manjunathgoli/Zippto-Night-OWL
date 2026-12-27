@@ -185,9 +185,12 @@ def answer_question(question: str) -> Tuple[Dict[str, str] | None, pd.DataFrame 
     tpl = match_template(question)
     if tpl is None:
         return None, None
-    db_path = DATA_PROCESSED_DIR / "zippto.duckdb"
-    con = duckdb.connect(str(db_path), read_only=True)
+    # Query the committed parquet files through in-memory views: the .duckdb file is
+    # not in the repository, so it does not exist on the deployed app.
+    con = duckdb.connect(":memory:")
     try:
+        for f in DATA_PROCESSED_DIR.glob("*.parquet"):
+            con.execute(f"CREATE VIEW {f.stem} AS SELECT * FROM read_parquet('{f.as_posix()}')")
         df = con.execute(tpl["sql"]).df()
     finally:
         con.close()

@@ -158,8 +158,8 @@ def generate_all_charts() -> dict[str, Path]:
 
     w = 0.35
     ax2.bar(yc - w / 2, city_df["orders_per_store_night"], width=w, color=VIOLET, label="Actual Ord / Store-Night", zorder=3)
-    ax2.axhline(ue["breakeven"]["current_mix_breakeven_orders_per_sn"], color=CRIMSON, linestyle="--", linewidth=1.4, label="Break-even (Mix: 50.1)")
-    ax2.axhline(ue["breakeven"]["fee25_breakeven_orders_per_sn"], color=EMERALD, linestyle=":", linewidth=1.6, label="Break-even (₹25 Fee: 38.9)")
+    ax2.axhline(ue["breakeven"]["current_mix_breakeven_orders_per_sn"], color=CRIMSON, linestyle="--", linewidth=1.4, label="Break-even (Mix: 47.2)")
+    ax2.axhline(ue["breakeven"]["fee25_breakeven_orders_per_sn"], color=EMERALD, linestyle=":", linewidth=1.6, label="Break-even (₹25 Fee: 37.1)")
     for i, (_, r) in enumerate(city_df.iterrows()):
         ax2.text(i - w / 2, r["orders_per_store_night"] + 1.2, f"{r['orders_per_store_night']:.1f}", ha="center", fontsize=8, fontweight="bold", color=NAVY)
     ax2.set_xticks(yc)
@@ -255,7 +255,7 @@ def generate_all_charts() -> dict[str, Path]:
     ax2.set_xticklabels(["Control\n(13,589 orders)", "Free Delivery\n(15,754 orders)"], fontweight="bold")
     ax2.set_ylim(-7.0, 0.6)
     ax2.set_ylabel("Total 8-Week Night CM (₹ Lakh)")
-    ax2.set_title("79% of Night CM Loss Comes from Free Delivery")
+    ax2.set_title("82% of Night CM Loss Comes from Free Delivery")
     fig.tight_layout()
     p = FIGURES_DIR / "fig5_experiment_economics.png"
     fig.savefig(p, bbox_inches="tight")

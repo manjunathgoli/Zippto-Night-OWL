@@ -50,11 +50,11 @@ def render() -> None:
         "pos",
         "● Recommended Decision: Optimise Before Expanding",
         "Continue Night Owl with targeted modifications — do NOT shut it down, and do NOT expand yet.",
-        f"Midnight delivery earns positive variable margin (+₹45.87/order before fixed overhead) and keeps loyal repeat shoppers ({rep_rate:.1f}% repeat rate). "
+        f"Midnight delivery earns positive variable margin (+₹48.71/order before fixed overhead) and keeps loyal repeat shoppers ({rep_rate:.1f}% repeat rate). "
         f"Fixing two clear leaks — <b>ending blanket free delivery</b> and <b>pausing low-density cities (Gurugram & Hyderabad)</b> — "
         f"For Bengaluru + Mumbai the outcome depends on the fee and on volume: at today's fee they lose "
         f"<b>{fmt_inr_compact(blr_mum_now['est_cm_inr'])}</b>; at a ₹25 fee with no volume loss (best case, hypothetical) they reach "
-        f"<b>{fmt_inr_compact(blr_mum_25['est_cm_inr'])}</b>; with a 10% volume drop they are back to "
+        f"<b>{fmt_inr_compact(blr_mum_25['est_cm_inr'])}</b>; with a 10% volume drop they are still at "
         f"<b>{fmt_inr_compact(blr_mum_25_vol['est_cm_inr'])}</b>. The fee change is only worth making if it is tested first.",
     )
 
@@ -68,9 +68,9 @@ def render() -> None:
             "Strong repeat habits & reliable service",
             f"• <b>{rep_rate:.1f}%</b> of night buyers ordered 2+ times (7,687 loyal shoppers).<br>"
             f"• Night on-time delivery is <b>80.3%</b> (15-min promise), matching all 4 cities.<br>"
-            f"• Variable order economics earn <b>+₹45.87/order</b> before fixed store overhead.<br>"
-            f"• <b>Bengaluru (45.0 ord/sn)</b> & <b>Mumbai (40.1 ord/sn)</b> would clear the ₹25-fee break-even (~39 ord/sn), "
-            f"but they still lose money at today's fee (per-order CM of −₹4.69 and −₹12.34).",
+            f"• Variable order economics earn <b>+₹48.71/order</b> before fixed store overhead.<br>"
+            f"• <b>Bengaluru (45.0 ord/sn)</b> & <b>Mumbai (40.1 ord/sn)</b> would clear the ₹25-fee break-even (~37 ord/sn), "
+            f"but they still lose money at today's fee (per-order CM of −₹1.77 and −₹9.41).",
         )
     with c2:
         section_heading("2. What Is Hurting Profitability?")
@@ -89,12 +89,12 @@ def render() -> None:
     section_heading("3. Recommended 90-Day Action Plan", "Every recommendation ties directly to observed data, risks, and measurable targets.")
     actions = [
         ("Priority 1 · Day 1", "End blanket free night delivery",
-         f"Lift dropped from +{w1_lift:.1f}% to {w8_lift:+.2f}% by W8; total CM fell ₹14.45/user.",
+         f"Lift dropped from +{w1_lift:.1f}% to {w8_lift:+.2f}% by W8; total CM fell ₹14.16/user.",
          "Saves ₹3.94L in static waived fees per 8 weeks (actual savings depend on price elasticity).",
          "Volume may dip 5–15% when ₹25 fee returns. Test a free-delivery threshold only on large carts (>₹699).",
          "Switch off ₹0 night waiver; monitor weekly order volume & CM/order."),
         ("Priority 2 · Week 2", "Pause night ops in Gurugram & Hyderabad",
-         f"Only ~23 orders/store-night vs 38.9–50.1 needed; accounts for {gur_hyd_share:.0f}% of total losses.",
+         f"Only ~23 orders/store-night vs 37.1–47.2 needed; accounts for {gur_hyd_share:.0f}% of total losses.",
          f"Avoids {fmt_inr_compact(abs(gur_hyd_loss))} in 8-week night CM losses (actual baseline).",
          "Competitor risk or PR disappointment among ~10K orders; mitigate via advance in-app notice.",
          "Pause 8 stores overnight; re-open only after local demand signals >40 ord/store-night."),
@@ -180,8 +180,8 @@ def render() -> None:
             ("Q3", "Share of orders since launch that are night", "16.89% (29,343 / 173,726)"),
             ("Q4", "Average order value (gross GMV)", "Night ₹475.08 | Day ₹575.30"),
             ("Q5", "On-time % (delivered ≤ promised)", "Night 80.31% (15m) | Day 66.58% (10m)"),
-            ("Q6", "Contribution margin / order since launch", "Night −₹24.36 (pre-ref −₹21.52) | Day +₹94.88"),
-            ("Q7", "City with most negative CM / night order", "Hyderabad (−₹54.67/ord; −₹2.77L total)"),
+            ("Q6", "Contribution margin / order since launch", "Night −₹21.52 | Day +₹97.17 (refund-adjusted: −₹24.36 | +₹94.88)"),
+            ("Q7", "City with most negative CM / night order", "Hyderabad (−₹52.14/ord; −₹2.64L total)"),
             ("Q8", "Night repeat rate (2+ / 1+ night buyers)", "85.72% (7,687 / 8,968)"),
             ("Q9", "Refund rate (% of gross GMV)", "Night 2.72% | Day 1.81%"),
             ("Q10", "Duplicate order rows removed", f"{ps['duplicate_rows_removed_total']:,}"),

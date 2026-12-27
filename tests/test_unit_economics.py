@@ -24,7 +24,7 @@ def test_cm_formula_matches_independent_recomputation():
     fo = load_processed_tables()["fact_orders"]
     post = fo[fo["is_post_launch"]]
     recomputed = (
-        0.22 * (post["gmv"] - post["discount"] + post["signed_refund_gmv"])
+        0.22 * (post["gmv"] - post["discount"])
         + post["delivery_fee"]
         - post["rider_cost"]
         - post["packaging_cost"]
