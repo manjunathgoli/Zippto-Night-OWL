@@ -394,8 +394,11 @@ def inject_global_css() -> None:
             display: flex;
             align-items: center;
         }
+        /* Chart panels share one fixed height so panels in the same row end on the same line.
+           Sized to fit the tallest panel: header + 300px chart + takeaway + data-table row. */
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.zp-chart-title) {
-            min-height: 480px;
+            height: 600px;
+            box-sizing: border-box;
         }
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.zp-city-summary) {
             min-height: 282px;
