@@ -70,7 +70,7 @@ You do not need to know Python to read the results. Pick the option that fits.
 
 ### Option A: Read the results (no installation)
 
-1. Open the dashboard link (add the live Streamlit URL here once deployed; see section 9).
+1. Open the live dashboard: **https://zippto-night-owlapp.streamlit.app/**
 2. Start on **Overview**, then **Business Recommendations** for the decision.
 3. Open any chart's **View the data behind this chart** panel to see its numbers.
 4. Open **Explore the Data** to browse the cleaned orders, download any table, and read the quality profile.
@@ -211,7 +211,7 @@ These are the points a sceptical reviewer would raise. We state them here rather
 2. Repository: `manjunathgoli/Zippto-Night-OWL`, branch `main`, main file `dashboard/app.py`.
 3. Under **Advanced settings**, select **Python 3.12**. Streamlit Cloud cannot change the Python version of an existing app, so delete and redeploy the app if you need to change it.
 4. Deploy. The processed data is in the repository, so the app starts without downloading the raw dataset.
-5. Copy the app's URL into section 4, Option A.
+5. Live app: https://zippto-night-owlapp.streamlit.app/ (listed in section 4, Option A). The app must be set to **public** in Streamlit's sharing settings, or visitors will be asked to sign in.
 
 If the app shows "The dashboard could not prepare its analytics data", the processed files are missing from the repository. Check that `data/processed/*.parquet` and the `reports/*.json` files are committed.
 
