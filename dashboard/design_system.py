@@ -386,7 +386,13 @@ def inject_global_css() -> None:
             background-color: #FFFFFF;
         }
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.zp-kpi-label) {
-            min-height: 164px;
+            height: 100%;
+        }
+        .zp-kpi-badge-slot {
+            min-height: 28px;
+            margin: 0.1rem 0 0.25rem;
+            display: flex;
+            align-items: center;
         }
         div[data-testid="stVerticalBlockBorderWrapper"]:has(.zp-chart-title) {
             min-height: 480px;

@@ -40,6 +40,10 @@ def hero_banner(tone: str, status_tag: str, title: str, body: str) -> None:
     )
 
 
+# Every KPI card on every page has this exact height, so rows always line up.
+KPI_CARD_HEIGHT = 196
+
+
 def kpi_card(
     label: str,
     value: str,
@@ -49,16 +53,19 @@ def kpi_card(
     badge: str = "",
     badge_tone: str = "neutral",
 ) -> None:
-    """Clean KPI card with a consistent height and no secondary controls."""
+    """KPI card with a fixed height, so cards in the same row always line up.
+
+    The badge row is always reserved (empty when there is no badge), so cards with and
+    without a badge keep the same structure and size.
+    """
     badge_html = (
-        f"<span class='zp-badge zp-badge-{badge_tone}'>{badge}</span>" if badge else ""
+        f"<span class='zp-badge zp-badge-{badge_tone}'>{badge}</span>" if badge else "&nbsp;"
     )
     tech_html = f"<span class='zp-kpi-tech'>{tech_label}</span>" if tech_label else ""
-    with st.container(border=True):
+    with st.container(border=True, height=KPI_CARD_HEIGHT):
         st.markdown(f"<div class='zp-kpi-label'>{label} {tech_html}</div>", unsafe_allow_html=True)
         st.markdown(f"<div class='zp-kpi-val'>{value}</div>", unsafe_allow_html=True)
-        if badge_html:
-            st.markdown(badge_html, unsafe_allow_html=True)
+        st.markdown(f"<div class='zp-kpi-badge-slot'>{badge_html}</div>", unsafe_allow_html=True)
         st.markdown(f"<div class='zp-kpi-desc'>{description}</div>", unsafe_allow_html=True)
 
 
