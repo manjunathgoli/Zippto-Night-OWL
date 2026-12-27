@@ -229,6 +229,8 @@ reports/     CFO memo, final report, result JSON, reconciliation checks, figures
 data/        processed/ (parquet, committed); raw/ (not committed, you add it)
 notebooks/   Walkthrough notebooks for each stage
 WALKTHROUGH_PREPARATION.md   Interview notes: cleaning decisions, unit economics, experiment, likely questions
+docs/AI_JUDGMENT.md          How AI was used, how outputs were checked, and the real mistakes made
+docs/ACCEPTANCE_CHECKLIST.md Every requirement from the brief, with status (done / partial / not done) and open items
 ```
 
 ---
