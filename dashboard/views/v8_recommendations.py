@@ -32,6 +32,11 @@ def render() -> None:
     sc_map = {s["scenario"]: s for s in ue["sensitivity_scenarios"]}
     blr_mum_25 = sc_map["BLR + MUM Only | ₹25 fee, same vol"]
     blr_mum_hub = sc_map["BLR + MUM Only | ₹25 fee, 2 stores/city? (same vol, -50% OH)"]
+    blr_mum_now = sc_map["BLR + MUM Only | Current fee mix"]
+    blr_mum_25_vol = sc_map["BLR + MUM Only | ₹25 fee, -10% conservative vol"]
+    cm_user = next(o for o in exp["outcomes"] if o["metric"].startswith("Total Contribution Margin per Assigned User"))
+    cm_user_gap = cm_user["treatment"] - cm_user["control"]
+    fc_week = fc["forecast_weekly"][0]["forecast_orders"]
 
     page_header(
         kicker="Executive Decision & Action Plan",
@@ -47,7 +52,10 @@ def render() -> None:
         "Continue Night Owl with targeted modifications — do NOT shut it down, and do NOT expand yet.",
         f"Midnight delivery earns positive variable margin (+₹45.87/order before fixed overhead) and keeps loyal repeat shoppers ({rep_rate:.1f}% repeat rate). "
         f"Fixing two clear leaks — <b>ending blanket free delivery</b> and <b>pausing low-density cities (Gurugram & Hyderabad)</b> — "
-        f"shifts Bengaluru + Mumbai to a hypothetical <b>{fmt_inr_compact(blr_mum_25['est_cm_inr'])} ({fmt_inr(blr_mum_25['est_cm_per_order_inr'])}/order)</b> contribution margin.",
+        f"For Bengaluru + Mumbai the outcome depends on the fee and on volume: at today's fee they lose "
+        f"<b>{fmt_inr_compact(blr_mum_now['est_cm_inr'])}</b>; at a ₹25 fee with no volume loss (best case, hypothetical) they reach "
+        f"<b>{fmt_inr_compact(blr_mum_25['est_cm_inr'])}</b>; with a 10% volume drop they are back to "
+        f"<b>{fmt_inr_compact(blr_mum_25_vol['est_cm_inr'])}</b>. The fee change is only worth making if it is tested first.",
     )
 
     # Working vs Hurting side-by-side
@@ -61,7 +69,8 @@ def render() -> None:
             f"• <b>{rep_rate:.1f}%</b> of night buyers ordered 2+ times (7,687 loyal shoppers).<br>"
             f"• Night on-time delivery is <b>80.3%</b> (15-min promise), matching all 4 cities.<br>"
             f"• Variable order economics earn <b>+₹45.87/order</b> before fixed store overhead.<br>"
-            f"• <b>Bengaluru (45.0 ord/sn)</b> & <b>Mumbai (40.1 ord/sn)</b> already beat the ₹25-fee break-even (38.9 ord/sn).",
+            f"• <b>Bengaluru (45.0 ord/sn)</b> & <b>Mumbai (40.1 ord/sn)</b> would clear the ₹25-fee break-even (~39 ord/sn), "
+            f"but they still lose money at today's fee (per-order CM of ₹-4.69 and ₹-12.34).",
         )
     with c2:
         section_heading("2. What Is Hurting Profitability?")
@@ -71,7 +80,8 @@ def render() -> None:
             "Low-density cities & temporary subsidy hype",
             f"• Night Owl loses <b>{fmt_inr_compact(abs(night_cm))}</b> ({fmt_inr(night_cpo)}/order) over 8 weeks.<br>"
             f"• <b>Gurugram & Hyderabad</b> cause <b>{gur_hyd_share:.0f}%</b> of losses ({fmt_inr_compact(gur_hyd_loss)} at ~23 ord/store-night).<br>"
-            f"• Free delivery faded from <b>+{w1_lift:.1f}% (W1) → {w8_lift:+.2f}% (W8)</b> yet drove <b>79% (−₹5.63L)</b> of night losses.<br>"
+            f"• Free delivery faded from <b>+{w1_lift:.1f}% (W1) → {w8_lift:+.2f}% (W8)</b> and left each assigned user "
+            f"<b>₹{abs(cm_user_gap):.2f}</b> worse off in contribution margin.<br>"
             f"• Zero daytime halo: night shoppers buy the exact same daytime volume (3.44 vs 3.44 orders).",
         )
 
@@ -131,8 +141,9 @@ def render() -> None:
             fig_fc.update_yaxes(title="Daily Night Orders")
             chart_with_table(fig_fc, 290)
             takeaway_box(
-                f"Holdout backtest error (MAPE) is <b>{fc['backtest_metrics'][0]['MAPE_pct']:.2f}%</b>, projecting ~<b>3,533 night orders/week</b>. "
-                f"Only 8 weeks of history exist, so seasonality & policy changes are excluded."
+                f"Holdout error (MAPE) for the chosen model is <b>{fc['backtest_metrics'][0]['MAPE_pct']:.2f}%</b>, "
+                f"projecting ~<b>{fmt_num(fc_week)} night orders/week</b>. The model is picked on RMSE, and a naive "
+                f"'repeat last day' forecast scores almost as well, so treat this as a rough guide. Only 8 weeks of history exist."
             )
         wfc = pd.DataFrame(fc["forecast_weekly"])
         wfc_disp = pd.DataFrame({

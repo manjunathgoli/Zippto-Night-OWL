@@ -1,127 +1,242 @@
-# Zippto Night Owl — Business Analytics & Experimentation
+# Zippto Night Owl: Should Zippto Keep Midnight Delivery?
 
-An end-to-end, reproducible analytics submission evaluating Zippto's midnight-to-4 AM delivery launch (`zippto_night_owl_v1.1`: **340,249 raw rows → 316,981 clean delivered orders**, 16 weeks, 42,000 experiment users).
+An end-to-end analytics project that answers one business question with data: **is Zippto's midnight-to-4 AM grocery delivery (Night Owl) making money, and should it continue?**
 
-> **Executive Verdict: Continue with Modifications**  
-> Night delivery loses **₹7.15 Lakh** in 8-week contribution margin (**-₹24.36/order** post-refund vs Day **+₹94.88/order**).  
-> **78%** of total losses come from **Gurugram & Hyderabad** (~23 orders/store-night vs 50.1 needed to break even), and the **free-delivery subsidy** (+14.85% headline lift) is a **novelty effect that decays from +36.57% (W1) to -0.03% (W8, p = 0.994)** while destroying **-₹14.44 CM/user**.  
-> **Action:** Reinstate the ₹25 night fee and pause GUR & HYD; Bengaluru & Mumbai turn **+₹98K CM positive (+₹5.15/order)** at current volumes (hypothetical scenario), or **+₹6.13L** with 2-hub consolidation per city.
+It covers data cleaning, unit economics, a randomised experiment, forecasting, an interactive dashboard, and a CFO memo. Every number in the dashboard comes from code in this repository, and every table can be downloaded.
 
 ---
 
-## Quick Links & Deliverables
+## 1. What this project is for
 
-| Deliverable | Path / Location | Status |
-|---|---|---|
-| One-Page CFO Decision Memo | [`reports/cfo_memo.pdf`](reports/cfo_memo.pdf) | Generated (1 page, visually verified) |
-| Complete Business & Technical Report | [`reports/final_report.pdf`](reports/final_report.pdf) | Generated (13 pages, visually verified) |
-| Interactive Streamlit Dashboard | [`dashboard/app.py`](dashboard/app.py) | 8 pages, 5 global filters, drill-down and Ask the Data |
-| Live Public Dashboard URL | *Pending deployment — see Deployment Guide below* | Ready for Streamlit Community Cloud |
-| Public GitHub Repository | *Pending user auth/push — see Publishing Guide below* | Local repo ready |
-| Interview Walkthrough Guide | [`WALKTHROUGH_PREPARATION.md`](WALKTHROUGH_PREPARATION.md) | Complete |
-| Reproducible DuckDB SQL Layer | [`sql/`](sql/) (`01`–`04` scripts) | Executed (26 queries) |
-| Automated Validation Tests | [`tests/`](tests/) + [`reports/reconciliation_audit.csv`](reports/reconciliation_audit.csv) | **23/23 Reconciliation Checks PASS** |
+Zippto launched night delivery (00:00–04:00 IST) in four cities on **28 September 2026**. Two teams disagree:
 
----
+- **The CFO** says night delivery burns cash.
+- **The Growth team** says it builds customer habits and long-term value.
 
-## All 12 Mandatory Business Questions (Exact DuckDB SQL Answers)
+This project tests both claims against the data instead of taking either side.
 
-Definitions: **Night** = `00:00 ≤ order_time < 04:00 IST` (after UTC→IST conversion); **Since launch** = `≥ 28 Sep 2026 00:00 IST` (W9–W16); cleaned delivered orders only.
+**Who it is for**
 
-| # | Question | Verified Result | Query |
-|---|---|---|---|
-| **Q1** | Delivered orders after cleaning (all 16 weeks) | **316,981** (143,255 pre-launch + 173,726 post-launch) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q1 |
-| **Q2** | Net GMV (GMV − Refunds) by city since launch, ranked | 1. **Bengaluru** ₹3,21,23,772 · 2. **Mumbai** ₹2,91,64,027 · 3. **Gurugram** ₹1,70,17,373 · 4. **Hyderabad** ₹1,68,15,853 | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q2 |
-| **Q3** | Share of orders since launch that are night orders (%) | **16.89%** (29,343 / 173,726) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q3 |
-| **Q4** | Average order value (gross GMV) since launch | Night **₹475.08** · Day **₹575.30** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q4 |
-| **Q5** | On-time % since launch (delivered ≤ promised) | Night **80.31%** (15-min SLA) · Day **66.58%** (10-min SLA) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q5 |
-| **Q6** | Contribution margin / order since launch | Night **-₹24.36** (pre-refund -₹21.52) · Day **+₹94.88** (pre-refund +₹97.17) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q6 |
-| **Q7** | City with most negative CM per night order | **Hyderabad (-₹54.67/order; -₹2,76,700 total)** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q7 |
-| **Q8** | Night repeat rate (≥2 / ≥1 night buyers) | **85.72%** (7,687 / 8,968 customers) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q8 |
-| **Q9** | Refund rate (refunded GMV / gross GMV) | Night **2.72%** · Day **1.81%** | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q9 |
-| **Q10** | Duplicate order rows removed | **3,702** (3,477 DEL + 123 REF + 102 CAN; 0 conflicts post-norm) | [sql/00_raw_audit.sql](sql/00_raw_audit.sql) · Q10 |
-| **Q11** | Raw rows stamped in UTC (legacy_pos / Z) | **102,224** | [sql/00_raw_audit.sql](sql/00_raw_audit.sql) · Q11 |
-| **Q12** | Experiment: night orders/assigned user & % lift | Free Delivery **0.7467** vs Control **0.6501** (**+14.85% lift**, p = 1.66e-10; decays to **-0.03%** by W8) | [sql/02_business_questions.sql](sql/02_business_questions.sql) · Q12 |
+- **Leadership** who need a decision: continue, change, or stop.
+- **Analysts** who want to see how the numbers were produced and check them.
+- **Anyone new to the project** who wants to look at the results without installing anything (see section 4).
 
 ---
 
-## Architecture & Workflow
+## 2. What it solves: the answer in plain English
 
-```
-Raw CSV/JSON (v1.1)
-   │
-   ▼
-src/data_cleaning.py ──► audit/*.csv & pipeline_summary.json
-   │                      (UTC→IST, 13→4 cities, dedup audit, -R refunds, 896 store-night calendar)
-   ▼
-DuckDB (zippto.duckdb) + Parquet (star schema: fact_orders, fact_refunds, fact_store_nights, dims)
-   ├──► sql/01..04_*.sql (src/sql_runner.py) ──► reports/sql_results.json
-   ├──► src/unit_economics.py                ──► reports/unit_economics_results.json
-   ├──► src/experiment_analysis.py           ──► reports/experiment_results.json
-   ├──► src/forecasting.py                   ──► reports/forecast_results.json
-   ├──► src/validation.py                    ──► reports/reconciliation_audit.{json,csv} (23/23 PASS)
-   ├──► src/generate_charts.py & reports.py  ──► reports/cfo_memo.pdf & final_report.pdf
-   └──► dashboard/app.py (Streamlit + Plotly) + src/ask_data.py (safe SQL templates)
-```
+All numbers cover the eight post-launch weeks (28 Sep – 22 Nov 2026) and cleaned, delivered orders only.
 
----
+| Question | Answer from the data |
+|---|---|
+| Does night delivery make money? | **No, not after fixed costs.** Night orders lose **₹7.15 lakh** in contribution margin (**−₹24.36 per order**). Day orders earn **+₹94.88 per order**. |
+| Is it profitable before fixed costs? | **Yes, slightly.** Before the ₹2,300 nightly store cost, a night order earns **+₹45.87**. |
+| Where is the loss? | **Gurugram and Hyderabad** (about 23 orders per store-night, against about 50 needed to cover the fixed cost). Together they account for about **78%** of the night loss. |
+| Does free delivery help? | It lifts night orders per user (**+14.9% over eight weeks**), but the lift **fades from +36.6% in week 1 to about 0% in week 8**. Over the same period it leaves each user **₹14.44 worse off** in contribution margin. |
+| Does night delivery create habits? | Night buyers repeat often: **85.7%** of night buyers ordered at least twice. But they buy the same amount during the day as other customers, so there is no sign of a daytime spillover. |
+| What should Zippto do? | **Optimise before expanding.** Stop the blanket free delivery, test a ₹25 fee first, and review Gurugram and Hyderabad. Do not expand night delivery yet. |
 
-## Data Quality Highlights
+**Important limits**
 
-- **340,249 raw rows → 336,547** after removing **3,702** deterministic cross-system duplicates (`0` attribute conflicts post-normalization).
-- **→ 335,647** after removing **900** unique test orders (`917` raw `C_TEST_QA` rows; eliminates all `163` `discount > gmv` anomalies).
-- **→ 316,981 DELIVERED**, **10,005 REFUNDED** (linked to original orders via `-R` suffix; **4,303** cross night/day boundary due to +6h lag), **8,661 CANCELLED**.
-- **17,710** `legacy_pos` rows flip between Night and Day after converting UTC → `Asia/Kolkata`.
+- **Contribution margin is not company profit.** It excludes salaries, technology, marketing and other overheads.
+- **The experiment ran for eight weeks**, and the free-delivery effect was still fading at the end. A longer test is needed before a permanent decision.
+- **The "₹25 fee would fix it" scenario depends on assumptions.** The best case (no drop in orders) gives +₹98K for Bengaluru and Mumbai. If orders fall by 10%, the same cities lose ₹14.7K. Treat it as a test to run, not a settled result.
 
 ---
 
-## Technology Stack
+## 3. What is in the dashboard
 
-- **Data & SQL:** Python 3.12, Pandas, NumPy, DuckDB (native Parquet + SQL engine)
-- **Statistics & Forecasting:** SciPy (z-test, χ², Welch t-test, L-BFGS-B exponential smoothing), customer-level bootstrap (`B = 5,000`, `seed = 42`), Scikit-learn
-- **Dashboard & BI:** Streamlit, Plotly (8 interactive pages, 5 global filters, drill-down, safe Ask-the-Data SQL templates)
-- **Reporting & QA:** Matplotlib (200-DPI charts), ReportLab (`DejaVuSans` TTF for `₹` rendering), Pytest
+The dashboard has nine pages. Global filters at the top (date, city, time of day, hour band, experiment group) update every chart and table. **Reset all filters** clears them.
 
----
+| Page | What it answers |
+|---|---|
+| **Overview** | Headline KPIs and trends for orders, GMV and margin. |
+| **Night vs Day** | How night and day orders compare on value, margin, on-time delivery and refunds. |
+| **City Performance** | Which city and hour make or lose money, with a city × hour heatmap. |
+| **Profitability** | The margin waterfall from revenue to contribution margin, plus fixed store costs and what-if scenarios. |
+| **Customer Behaviour** | Repeat rates, order frequency, and cohorts. |
+| **Free Delivery Experiment** | Treatment vs control, randomisation checks, confidence intervals and the weekly novelty effect. |
+| **Data Quality** | What was cleaned, how many rows were removed and why, and the reconciliation checks. |
+| **Business Recommendations** | The decision, the action plan, a 4-week demand forecast, and quick SQL questions. |
+| **Explore the Data** | Every cleaned table and audit file, with a quality profile and CSV download. |
 
-## Local Setup & Reproduction
-
-```bash
-# 1. Clone and enter repository
-git clone https://github.com/<your-username>/zippto-night-owl-analytics.git
-cd zippto-night-owl-analytics
-
-# 2. Create virtual environment & install dependencies
-python -m venv .venv
-.venv\Scripts\activate      # Windows  (or: source .venv/bin/activate on macOS/Linux)
-pip install -r requirements.txt
-
-# 3. Extract the assignment dataset into data/raw/ (see data/README.md)
-
-# 4. Rebuild analytical tables and reports
-python -m src.run_pipeline
-python -m src.generate_charts
-python -m src.generate_reports
-# 5. Run the quality and dashboard checks
-pytest -v
-
-# 6. Launch interactive dashboard
-streamlit run dashboard/app.py
-```
+**Every chart has a "View the data behind this chart" panel**, and every table can be searched, sorted and downloaded as CSV. This lets you check any number on screen against the underlying rows.
 
 ---
 
-## Publishing to GitHub & Deploying Live Dashboard
+## 4. Start here: step-by-step for beginners
 
-1. Create an empty public GitHub repository named `zippto-night-owl-analytics`.
-2. From this directory, set its URL and publish the tracked source, reports, and audit artifacts:
-   ```bash
-   git remote add origin https://github.com/<your-username>/zippto-night-owl-analytics.git
-   git add README.md WALKTHROUGH_PREPARATION.md .streamlit dashboard src sql tests reports audit notebooks requirements.txt .gitignore data/README.md
-   git commit -m "Complete Zippto Night Owl analytics submission"
-   git push -u origin HEAD:main
+You do not need to know Python to read the results. Pick the option that fits.
+
+### Option A: Read the results (no installation)
+
+1. Open the dashboard link (add the live Streamlit URL here once deployed; see section 9).
+2. Start on **Overview**, then **Business Recommendations** for the decision.
+3. Open any chart's **View the data behind this chart** panel to see its numbers.
+4. Open **Explore the Data** to browse the cleaned orders, download any table, and read the quality profile.
+5. Read **PDF reports** in the `reports/` folder: `cfo_memo.pdf` (one page) and `final_report.pdf` (the full write-up).
+
+### Option B: Run the dashboard on your own computer (Windows)
+
+You need **Python 3.12** (recommended; the project is tested on it) and about 1 GB of free disk space.
+
+1. **Get the code.** Download or clone the repository:
+   ```powershell
+   git clone https://github.com/manjunathgoli/Zippto-Night-OWL.git
+   cd Zippto-Night-OWL
    ```
-   Raw and processed data are excluded from Git. Do not publish them unless redistribution is explicitly allowed.
-3. Deploy to Streamlit Community Cloud with `dashboard/app.py` as the entry point and select **Python 3.12** in Advanced settings. On first launch, `dashboard/bootstrap.py` downloads the assignment archive from the supplied public dataset URL, extracts only the expected source files, runs the pipeline, and checks that the dashboard artifacts were created. Later launches reuse those local artifacts. The deployment therefore needs outbound access to the dataset URL and enough memory/time for the initial pipeline run. If the app was created with another Python version, Community Cloud requires deleting and redeploying it to change versions.
-   - Sign in at https://share.streamlit.io → *New app* → select repo `zippto-night-owl-analytics`, branch `main`, main file `dashboard/app.py`.
-4. Add the public GitHub and dashboard URLs to this README and the submission form. A private data store needs an authenticated download integration; setting `ZIPPTO_DATA_DIR` only points to a directory and does not fetch files.
+2. **Create an environment and install the packages:**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+3. **Start the dashboard:**
+   ```powershell
+   streamlit run dashboard/app.py
+   ```
+   Your browser opens at `http://localhost:8501`.
+
+The processed data is already in the repository (`data/processed/*.parquet`), so **you do not need the raw dataset to run the dashboard**.
+
+To stop the dashboard, press `Ctrl+C` in the terminal.
+
+### Option C: Check that everything works (tests)
+
+```powershell
+.venv\Scripts\activate
+pytest -q
+```
+
+You should see all tests pass (37 at the time of writing). The tests check data cleaning, the metric calculations, the unit economics, the store-night rules, and that every dashboard page loads without errors.
+
+### Option D: Rebuild everything from the raw data
+
+Only needed if you want to regenerate the analysis from scratch.
+
+1. Download the assignment dataset: https://d2ufls9ug2ki79.cloudfront.net/uploaded/1797833337810-zippto_night_owl_v1.1.zip
+2. Extract the CSV and JSON files into `data/raw/`. Or set `ZIPPTO_DATA_DIR` to the folder that holds them.
+3. Run the pipeline in order:
+   ```powershell
+   python -m src.run_pipeline
+   python -m src.generate_charts
+   python -m src.generate_reports
+   ```
+4. Check the results with `pytest -q`, then start the dashboard as in Option B.
+
+Raw data is not stored in this repository, because the dataset is not ours to redistribute.
+
+---
+
+## 5. How the analysis works (workflow)
+
+```
+Raw CSV / JSON  (data/raw, not in git)
+   │
+   ▼  src/data_cleaning.py
+Cleaned tables  ──► audit/*.csv and audit/pipeline_summary.json
+   │               (timezone fix, city names, duplicates, test orders, refunds, store-night calendar)
+   ▼
+data/processed/*.parquet   (fact_orders, fact_refunds, fact_store_nights, dimension tables)
+   │
+   ├──► sql/*.sql via src/sql_runner.py        ──► reports/sql_results.json
+   ├──► src/unit_economics.py                  ──► reports/unit_economics_results.json
+   ├──► src/experiment_analysis.py             ──► reports/experiment_results.json
+   ├──► src/forecasting.py                     ──► reports/forecast_results.json
+   ├──► src/validation.py                      ──► reports/reconciliation_audit.{csv,json}
+   ├──► src/generate_charts.py, generate_reports.py ──► reports/*.pdf and figures
+   └──► dashboard/app.py  (+ src/ask_data.py, safe SQL templates only)
+```
+
+**Key rules used throughout**
+
+- **Night** = orders placed from 00:00 up to (not including) 04:00 IST. Everything else is **day**.
+- **Timezone:** some rows are stamped in UTC (they end in `Z`). Those are converted to IST before any night/day decision. Converting them moves 17,710 rows between night and day, so this step matters.
+- **Store-nights:** every night-enabled store is charged ₹2,300 for every night since launch, including nights with no orders. There are 896 store-nights (16 stores × 56 nights).
+- **Experiment analysis** uses every assigned user, including those who never ordered (intention-to-treat). Confidence intervals come from a customer-level bootstrap with 5,000 resamples and seed 42.
+
+---
+
+## 6. Data quality: what was cleaned
+
+| Issue | Raw rows | What was done | Result |
+|---|---:|---|---:|
+| Raw order rows | 340,249 | Starting point | 340,249 |
+| Duplicate order IDs | 3,702 duplicate groups | Kept one row per `order_id` using a fixed rule; logged in `audit/duplicate_orders_audit.csv` | 336,547 |
+| Test orders (`C_TEST_QA`) | 917 raw rows | Removed (900 unique after de-duplication) | 335,647 |
+| Refund rows | 10,128 raw | Linked to their original order by `order_id`, never counted as orders | 10,005 clean |
+| Cancelled orders | 8,793 raw | Stored separately; excluded from delivered-order KPIs | 8,661 clean |
+| Delivered orders | 321,328 raw | Kept for analysis | **316,981** |
+| City spellings | 13 variants | Mapped to 4 cities (`BLR`→Bengaluru, `Gurgaon`→Gurugram, `Hyd`→Hyderabad, …) | 4 cities |
+| UTC timestamps | 102,224 rows | Converted to IST before night/day classification | 17,710 rows change night/day |
+
+Every decision is written to `audit/`, and the full list of automated checks is in `reports/reconciliation_audit.csv`: **23 checks, all passing.** The full table is also in the dashboard's **Data Quality** page.
+
+---
+
+## 7. Key definitions
+
+| Term | Definition |
+|---|---|
+| Night order | Placed 00:00 ≤ time < 04:00 IST |
+| Since launch | Placed on or after 28 Sep 2026, 00:00 IST |
+| Net GMV | Gross GMV minus refunds |
+| AOV | Gross GMV ÷ delivered orders |
+| On-time | Actual delivery minutes ≤ promised minutes (valid timings only) |
+| Contribution margin (CM) | 22% of (GMV − discount, net of refunds) + delivery fee − rider cost − ₹7 packaging − store-night overhead |
+| Night repeat rate | Night customers with 2+ night orders ÷ night customers with 1+ |
+| Refund rate | Refunded GMV ÷ GMV |
+| Night orders per assigned user | Night delivered orders ÷ all assigned users (including non-buyers) |
+
+---
+
+## 8. Known limitations and open risks
+
+These are the points a sceptical reviewer would raise. We state them here rather than leave them for someone to find.
+
+1. **Experiment length.** Eight weeks is short. The free-delivery effect fades to zero by week 8, so the long-run effect is unknown.
+2. **Randomisation is not perfect.** Days since signup differ slightly between arms (p = 0.009, standardised difference −0.026). This is small, but it is not "perfectly balanced".
+3. **Scenarios are hypothetical.** The ₹25 fee, hub-consolidation and volume scenarios assume elasticity and cost savings that the data does not test. They are labelled as such in the report and dashboard.
+4. **Forecast is a rough guide.** The chosen model (simple smoothing with day-of-week seasonality) is picked on RMSE. A naive "repeat last day" forecast scores almost as well. The weekly forecast is flat, with about 3,533 night orders each week. Only 8 weeks of history exist.
+5. **Narrative text is partly fixed.** Some takeaway sentences in the dashboard are written as text, not computed from the data. If the data changes, those sentences may need updating. The recommendations page now computes its figures from the results files.
+6. **Contribution margin ≠ profit.** It excludes corporate overheads, so it cannot show whether Zippto as a company is profitable.
+7. **Customer IDs are included.** `data/processed/dim_customers.parquet` holds customer IDs and signup dates from the supplied dataset. The IDs appear synthetic, but if this repository is shared more widely, consider removing that file (the Customer Behaviour page would then need another source).
+8. **Screenshots.** The `screenshots/` folder is empty. Add dashboard screenshots after deployment.
+
+---
+
+## 9. Deploy the dashboard (Streamlit Community Cloud)
+
+1. Sign in at https://share.streamlit.io and choose **New app**.
+2. Repository: `manjunathgoli/Zippto-Night-OWL`, branch `main`, main file `dashboard/app.py`.
+3. Under **Advanced settings**, select **Python 3.12**. Streamlit Cloud cannot change the Python version of an existing app, so delete and redeploy the app if you need to change it.
+4. Deploy. The processed data is in the repository, so the app starts without downloading the raw dataset.
+5. Copy the app's URL into section 4, Option A.
+
+If the app shows "The dashboard could not prepare its analytics data", the processed files are missing from the repository. Check that `data/processed/*.parquet` and the `reports/*.json` files are committed.
+
+---
+
+## 10. Repository layout
+
+```
+dashboard/   Streamlit app: app.py (entry), views/ (one file per page), design_system.py, components.py
+src/         Pipeline: data_cleaning, unit_economics, experiment_analysis, forecasting, validation, reports
+sql/         DuckDB SQL: 00 raw audit, 01 data quality, 02 business questions, 03 unit economics, 04 experiment
+tests/       Pytest: data quality, metrics, unit economics, store-nights, dashboard pages
+audit/       Cleaning logs and summaries (CSV and JSON)
+reports/     CFO memo, final report, result JSON, reconciliation checks, figures
+data/        processed/ (parquet, committed); raw/ (not committed, you add it)
+notebooks/   Walkthrough notebooks for each stage
+WALKTHROUGH_PREPARATION.md   Interview notes: cleaning decisions, unit economics, experiment, likely questions
+```
+
+---
+
+## 11. Technology
+
+- **Data and SQL:** Python 3.12, pandas, NumPy, DuckDB (SQL on Parquet)
+- **Statistics:** SciPy, statsmodels, scikit-learn; customer-level bootstrap and two-proportion tests
+- **Dashboard:** Streamlit and Plotly
+- **Reports:** Matplotlib, ReportLab
+- **Tests:** pytest

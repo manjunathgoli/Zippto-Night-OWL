@@ -34,7 +34,7 @@ Concise, defensible talking points for the three core evaluation areas plus like
 - **Night (29,343 orders):** ₹110.87 net revenue − ₹58.00 rider − ₹7.00 packaging = **+₹45.87 pre-overhead CM/order**; minus ₹70.23 overhead = **-₹24.36/order** (**-₹7,14,893 total**). Pre-refund sensitivity (`cost_sheet.json` literal formula): **-₹21.52/order (-₹6,31,513 total)**.
 - **Day (144,383 orders):** **+₹94.88/order** (**+₹1,36,99,482 total**; pre-refund +₹97.17/order).
 - **Break-even orders/store-night:** `₹2,300 / ₹45.87 = 50.1` (current blended mix); **`₹2,300 / ₹59.13 = 38.9` at ₹25 fee** (Control arm).
-- **City breakdown:** Bengaluru (**45.0 ord/sn**, -₹4.69/ord) and Mumbai (**40.1 ord/sn**, -₹12.34/ord) clear the ₹25-fee break-even threshold! Gurugram (**23.4**, -₹53.49) and Hyderabad (**22.6**, -₹54.67) generate **78% of total night losses**.
+- **City breakdown:** Bengaluru (**45.0 ord/sn**, -₹4.69/ord) and Mumbai (**40.1 ord/sn**, -₹12.34/ord) would clear the ~39 ord/sn break-even that applies at a ₹25 fee, but **both still lose money at today's average fee of ~₹11.58**. Gurugram (**23.4**, -₹53.49) and Hyderabad (**22.6**, -₹54.67) generate **78% of total night losses**.
 
 **Critical caveat:** Contribution margin ≠ operating profit or company net profit (excludes corporate G&A, tech, marketing, support, depreciation).
 
@@ -42,11 +42,11 @@ Concise, defensible talking points for the three core evaluation areas plus like
 
 ## 3. Could the Experiment Result Be Wrong? (Walkthrough Question 3)
 
-1. **Headline lift is distorted by a novelty effect:** Aggregate ITT lift is **+14.85%** (0.7467 vs 0.6501 night orders/user, p = 1.66e-10). However, weekly lift decays monotonically from **+36.57% in W1 to -0.03% in W8 (p = 0.994)** while Control stays flat (~0.082 ord/user/wk). Trusting the 8-week average alone would lead to the **wrong** business decision.
+1. **Headline lift is distorted by a novelty effect:** Aggregate ITT lift is **+14.85%** (0.7467 vs 0.6501 night orders/user, p = 1.66e-10). However, weekly lift decays from **+36.57% in W1 to -0.03% in W8 (p = 0.994)**. The treatment's weekly night frequency falls from 0.108 to 0.084, while control stays between 0.079 and 0.085. Trusting the 8-week average alone would lead to the **wrong** business decision.
 2. **Multiple comparisons:** Secondary ITT p-values are adjusted using Holm-Bonferroni; the negative CM effect (`-₹14.44/user`, adj p = 2.3e-5) survives cleanly.
 3. **Conditional metrics carry selection bias:** Conditional AOV (`₹475.54` vs `₹474.54`, p = 0.71) and conditional repeat rate (`88.1%` vs `83.3%`) condition on post-treatment ordering; primary causal claims rely strictly on **ITT** across all 42,000 assigned users.
 4. **Short observation window (8 weeks):** Seasonality, holidays, and long-term habit formation (>6 months) cannot be observed.
-5. **No SRM or covariate imbalance:** `21,098` vs `20,902` (χ² = 0.91, p = 0.34); city χ² = 2.41, p = 0.49; all pre-launch |SMD| < 0.01.
+5. **Balance is good but not perfect:** `21,098` vs `20,902` (χ² = 0.91, p = 0.34, no sample ratio mismatch); city χ² = 2.41, p = 0.49. Every pre-launch covariate has a standardised difference below 0.1, but days since signup differ slightly (p = 0.009, SMD −0.026). Say this openly rather than claiming perfect balance.
 6. **External validity & elasticity:** Control had zero fee waiver, so we measure elasticity at ₹0 vs ₹25 — not intermediate prices (e.g., ₹15) or basket-minimum thresholds (e.g., free over ₹699).
 
 ---
@@ -63,4 +63,4 @@ Concise, defensible talking points for the three core evaluation areas plus like
 - **What is intention-to-treat (ITT)?** Analyzing every user in their originally assigned group (including non-buyers) to preserve randomization and avoid selection bias.
 - **Correlation vs causation?** Night users ordering 3.44 daytime orders vs 3.44 for non-night users (Bonus A) is observational correlation; the free-delivery A/B test is causal because treatment was randomized.
 - **How would you improve the experiment?** Run a longer 16–24 week test, test tiered fees / minimum order value (e.g., free above ₹699), measure elasticity via a ₹15/₹25/₹35 multi-arm design, and run a city-level switchback test for store consolidation.
-- **What is your one-line recommendation to the CFO?** *Continue with modifications: sunset free night delivery, pause Gurugram & Hyderabad until demand reaches 40 ord/store-night, and pilot 2 consolidated dark stores/city in Bengaluru & Mumbai.*
+- **What is your one-line recommendation to the CFO?** *Continue with modifications: sunset free night delivery, pause Gurugram & Hyderabad until demand reaches 40 ord/store-night, and test a ₹25 fee and 2 consolidated dark stores/city in Bengaluru & Mumbai before rolling either out. (The consolidation saving is an assumption, not something the data tested.)*
