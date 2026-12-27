@@ -211,7 +211,7 @@ def build_cfo_memo(data: dict) -> Path:
          "Break-even requires <b>50.1 ord/store-night</b> (current mix) or <b>38.9 ord/store-night</b> at ₹25 fee — cleared only by Bengaluru (45.0) and Mumbai (40.1). Note: CM ≠ company operating profit (excludes central G&A/tech)."),
         ("<b>Free-Delivery Experiment (ITT, n=42,000):</b> Free delivery lifted night orders/user by <b>+14.85% overall</b> (0.7467 vs 0.6501, p=1.66e-10), "
          "<b>but decayed monotonically from +36.57% in W1 to -0.03% in W8 (p=0.994; slope -4.26 pp/wk, R²=0.81)</b> while Control held flat (~0.082 ord/user/wk). "
-         "Total CM fell by <b>-₹14.44/user</b> (95% CI [-₹20.53, -₹8.52], p=3.9e-6) and Free Delivery accounted for <b>79% (-₹5.63L)</b> of total night CM loss."),
+         "Total CM fell by <b>-₹14.45/user</b> (95% CI [-₹20.53, -₹8.52], p=3.9e-6) and Free Delivery accounted for <b>79% (-₹5.63L)</b> of total night CM loss."),
         ("<b>Repeat Behaviour & No Daytime Halo:</b> Genuine night habit exists — <b>85.72% repeat rate</b> (7,687/8,968 night buyers placed ≥2 orders), with W9 cohort retention staying >30% through W+7. "
          "However, night users order the <u>exact same</u> volume during daytime as non-night users (<b>3.44 vs 3.44 orders</b>, p=0.97, observational). Night Owl is a standalone niche, not a daytime growth engine."),
     ]
@@ -365,7 +365,7 @@ def build_final_report(data: dict) -> Path:
     exec_bullets = [
         "<b>Profitability:</b> Night orders generate <b>+₹45.87/order pre-overhead CM</b>, but ₹2,300/store-night fixed cost (896 eligible store-nights = ₹20.61L, ₹70.23/order) pushes overall Night CM to <b>-₹24.36/order (-₹7,14,893 total; -₹21.52 pre-refund)</b> versus Day <b>+₹94.88/order (+₹1.37 Cr)</b>.",
         "<b>City Concentration:</b> <b>Hyderabad (-₹54.67/order, -₹2.77L)</b> and <b>Gurugram (-₹53.49/order, -₹2.80L)</b> drive 78% of night losses at ~23 orders/store-night. Bengaluru (-₹4.69/order, 45.0 ord/sn) and Mumbai (-₹12.34/order, 40.1 ord/sn) sit near break-even (50.1 current mix; 38.9 at ₹25 fee).",
-        "<b>Experiment &amp; Novelty Effect:</b> Primary ITT lift is <b>+14.85%</b> (0.7467 vs 0.6501 night orders/user, p=1.66e-10). However, weekly lift decays linearly from <b>+36.57% (W1) to -0.03% (W8, p=0.994)</b> — a classic novelty effect (slope -4.26 pp/wk, R²=0.81). Free delivery lowers total CM by <b>-₹14.44/user</b> (p=3.9e-6) and drives 79% (-₹5.63L) of night CM losses.",
+        "<b>Experiment &amp; Novelty Effect:</b> Primary ITT lift is <b>+14.85%</b> (0.7467 vs 0.6501 night orders/user, p=1.66e-10). However, weekly lift decays linearly from <b>+36.57% (W1) to -0.03% (W8, p=0.994)</b> — a classic novelty effect (slope -4.26 pp/wk, R²=0.81). Free delivery lowers total CM by <b>-₹14.45/user</b> (p=3.9e-6) and drives 79% (-₹5.63L) of night CM losses.",
         "<b>Customer Habit &amp; Spillover:</b> Night repeat rate is <b>85.72%</b> (7,687 / 8,968 night buyers placed ≥2 orders), yet night users show zero incremental daytime ordering (3.44 vs 3.44 day orders, p=0.97, observational).",
         "<b>Forecast:</b> Best backtested model (SES + Day-of-Week Seasonality, holdout MAPE = 3.15%) projects stable status-quo demand of ~<b>3,533 night orders/week</b> (95% PI: 3,315–3,751 by W20).",
     ]
@@ -583,7 +583,7 @@ def build_final_report(data: dict) -> Path:
         "1. <b>Fix data hygiene before decisions:</b> Unconverted UTC timestamps misclassify 17,710 rows; naive refund timestamps misattribute 4,303 cross-boundary refunds.",
         "2. <b>Fixed overhead dominates night losses:</b> Variable economics are healthy (+₹45.87/order pre-OH), but ₹2,300/store-night creates a steep volume threshold (50.1 ord/sn blended; 38.9 at ₹25 fee).",
         "3. <b>Scale disparity is massive:</b> BLR (45.0) &amp; MUM (40.1) are nearly 2× the order density of GUR (23.4) &amp; HYD (22.6).",
-        "4. <b>Free delivery failed the ROI test:</b> Headline +14.85% lift fades to -0.03% by W8 while destroying -₹14.44 CM/user.",
+        "4. <b>Free delivery failed the ROI test:</b> Headline +14.85% lift fades to -0.03% by W8 while destroying -₹14.45 CM/user.",
         "5. <b>Recommendation — Continue with Modifications:</b> End free delivery, pause GUR &amp; HYD night operations, and pilot 2 consolidated night dark stores/city in BLR &amp; MUM (hypothetical +₹6.13L CM over 8 weeks). Revisit GUR/HYD only when demand clears 40 ord/store-night without subsidies.",
     ]
     for f in findings:

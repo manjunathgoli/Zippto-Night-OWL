@@ -43,7 +43,7 @@ st.set_page_config(
     page_title="Zippto Night Owl Analytics",
     page_icon="🌙",
     layout="wide",
-    initial_sidebar_state="expanded",
+    initial_sidebar_state="auto",  # collapsed on phones so the content is visible
 )
 inject_global_css()
 st.logo(str(ROOT / "dashboard" / "assets" / "zippto_brand.svg"), size="large")
@@ -68,7 +68,7 @@ st.session_state.setdefault("g_exp", list(ALL_EXP_GROUPS))
 
 # Register clean 8-page SaaS navigation via st.navigation + st.Page
 nav = st.navigation([
-    st.Page(v1_overview.render, title="Overview", icon=":material/dashboard:", url_path="overview", default=True),
+    st.Page(v1_overview.render, title="Overview", icon=":material/dashboard:", default=True),
     st.Page(v2_night_vs_day.render, title="Night vs Day", icon=":material/contrast:", url_path="night-vs-day"),
     st.Page(v3_city_performance.render, title="City Performance", icon=":material/location_city:", url_path="cities"),
     st.Page(v4_profitability.render, title="Profitability", icon=":material/account_balance_wallet:", url_path="profitability"),

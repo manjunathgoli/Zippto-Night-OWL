@@ -66,7 +66,7 @@ def render() -> None:
     with c1:
         with st.container(border=True):
             chart_header(
-                "Why timezone conversion changed everything",
+                "Did timezone conversion change which orders count as night?",
                 "Orders from 'legacy_pos' that appeared to be Night (12 AM–4 AM) before vs after fixing UTC→IST.",
             )
             tz_fig = go.Figure(go.Bar(
@@ -87,7 +87,7 @@ def render() -> None:
     with c2:
         with st.container(border=True):
             chart_header(
-                "Final cleaned status breakdown (335,647 non-test records)",
+                "What happened to every cleaned order?",
                 "Refunds & cancellations are preserved separately so they never inflate order counts.",
             )
             st_fig = go.Figure(go.Bar(

@@ -28,7 +28,7 @@
 
 - **Night delivery loses money after fixed costs.** Over eight weeks, night orders lost **₹7.15 lakh** (about −₹24 per order). Day orders earned about **₹95 each**.
 - **Most of the loss is two cities.** Gurugram and Hyderabad handle about 23 orders per store each night. They need about 50 to cover the store cost. Together they account for **78%** of the night loss.
-- **Free delivery brings orders, but not profit.** Night orders per user rose by about **15%** over the period. But the boost faded from **+37% in week 1 to about 0% by week 8**. Over the same period, each user left the company ₹14.44 worse off.
+- **Free delivery brings orders, but not profit.** Night orders per user rose by about **15%** over the period. But the boost faded from **+37% in week 1 to about 0% by week 8**. Over the same period, each user left the company ₹14.45 worse off.
 - **Night customers do come back.** **86%** of people who ordered at night ordered again. They don't buy more during the day, though, so night delivery is not a daytime growth engine.
 
 ---

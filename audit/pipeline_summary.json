@@ -17,7 +17,15 @@
   "duplicate_normalized_conflicts": 0,
   "rows_after_dedup": 336547,
   "test_rows_raw": 917,
+  "test_rows_raw_by_status": {
+    "DELIVERED": 886,
+    "CANCELLED": 31
+  },
   "test_rows_removed_after_dedup": 900,
+  "test_rows_removed_after_dedup_by_status": {
+    "DELIVERED": 870,
+    "CANCELLED": 30
+  },
   "rows_after_test_removal": 335647,
   "status_counts_after_test_and_dedup": {
     "DELIVERED": 316981,

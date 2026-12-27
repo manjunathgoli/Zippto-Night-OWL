@@ -64,7 +64,6 @@ def render() -> None:
         "Experiment assignments (dim_experiment)": ("dim_experiment", bundle["dim_experiment"]),
         "Stores (dim_stores)": ("dim_stores", bundle["dim_stores"]),
         "Riders cost by hour (dim_rider_cost)": ("dim_rider_cost", bundle["dim_rider_cost"]),
-        "Customers (dim_customers)": ("dim_customers", bundle["dim_customers"]),
     }
     audit_files = {
         "Data-quality issues (audit)": ROOT / "audit" / "data_quality_summary.csv",

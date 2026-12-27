@@ -70,7 +70,7 @@ def render() -> None:
             f"• Night on-time delivery is <b>80.3%</b> (15-min promise), matching all 4 cities.<br>"
             f"• Variable order economics earn <b>+₹45.87/order</b> before fixed store overhead.<br>"
             f"• <b>Bengaluru (45.0 ord/sn)</b> & <b>Mumbai (40.1 ord/sn)</b> would clear the ₹25-fee break-even (~39 ord/sn), "
-            f"but they still lose money at today's fee (per-order CM of ₹-4.69 and ₹-12.34).",
+            f"but they still lose money at today's fee (per-order CM of −₹4.69 and −₹12.34).",
         )
     with c2:
         section_heading("2. What Is Hurting Profitability?")
@@ -89,7 +89,7 @@ def render() -> None:
     section_heading("3. Recommended 90-Day Action Plan", "Every recommendation ties directly to observed data, risks, and measurable targets.")
     actions = [
         ("Priority 1 · Day 1", "End blanket free night delivery",
-         f"Lift dropped from +{w1_lift:.1f}% to {w8_lift:+.2f}% by W8; total CM fell ₹14.44/user.",
+         f"Lift dropped from +{w1_lift:.1f}% to {w8_lift:+.2f}% by W8; total CM fell ₹14.45/user.",
          "Saves ₹3.94L in static waived fees per 8 weeks (actual savings depend on price elasticity).",
          "Volume may dip 5–15% when ₹25 fee returns. Test a free-delivery threshold only on large carts (>₹699).",
          "Switch off ₹0 night waiver; monitor weekly order volume & CM/order."),

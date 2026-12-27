@@ -83,7 +83,7 @@ def render() -> None:
     n1, n2 = st.columns(2, gap="medium")
     with n1:
         with st.container(border=True):
-            chart_header("Night orders per customer, week by week", "Watch how the purple line drifts down to meet the grey control line.")
+            chart_header("How many night orders does each customer place each week?", "Does the free-delivery line fall back to the control line over time?")
             fig_nv = go.Figure()
             fig_nv.add_trace(go.Scatter(
                 x=nov["post_launch_week"], y=nov["treat_night_freq"],
@@ -102,7 +102,7 @@ def render() -> None:
 
     with n2:
         with st.container(border=True):
-            chart_header("Extra orders (%) each week with 95% confidence bars", "When a bar crosses the 0% dashed line, there is no reliable difference.")
+            chart_header("Did free delivery's extra orders hold up week by week?", "When a bar crosses the 0% dashed line, there is no reliable difference.")
             fig_lf = go.Figure()
             fig_lf.add_trace(go.Scatter(
                 x=nov["post_launch_week"], y=nov["freq_lift_pct"],
@@ -129,7 +129,7 @@ def render() -> None:
     c1, c2 = st.columns(2, gap="medium")
     with c1:
         with st.container(border=True):
-            chart_header("Key outcomes & statistical certainty", "95% confidence ranges from a customer-level bootstrap (5,000 resamples).")
+            chart_header("Which experiment results are statistically certain?", "95% confidence ranges from a customer-level bootstrap (5,000 resamples).")
             tbl_rows = []
             label_map = {
                 "night_orders_per_user": "Night Orders / User (Primary)",
@@ -161,7 +161,7 @@ def render() -> None:
 
     with c2:
         with st.container(border=True):
-            chart_header("Were the two groups fairly balanced?", "Checks before launch confirm randomization worked properly.")
+            chart_header("Were the two groups fairly balanced before launch?", "Checks before launch confirm randomization worked properly.")
             st.markdown(
                 f"- **Group split (SRM check):** {fmt_num(srm['free_delivery_n'])} vs {fmt_num(srm['control_n'])} "
                 f"({srm['free_delivery_share_pct']:.2f}% / {srm['control_share_pct']:.2f}%, p = {srm['p_value']:.2f}) — **Fair split**\n"
@@ -187,7 +187,7 @@ def render() -> None:
     with bcols[1]:
         with st.container(border=True):
             st.markdown("<div class='zp-bottom-line-title'><b>Did it make Zippto richer?</b></div>", unsafe_allow_html=True)
-            st.caption("No. Waiving ₹25 per order drove 79% (−₹5.63L) of total night losses and cut total money left per customer by ₹14.44.")
+            st.caption("No. Waiving ₹25 per order drove 79% (−₹5.63L) of total night losses and cut total money left per customer by ₹14.45.")
     with bcols[2]:
         with st.container(border=True):
             st.markdown("<div class='zp-bottom-line-title'><b>What should we do?</b></div>", unsafe_allow_html=True)

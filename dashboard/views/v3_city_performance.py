@@ -114,7 +114,7 @@ def render() -> None:
             ))
             fig_v.add_vline(x=38.9, line_dash="dot", line_color=TOKENS["positive"], annotation_text="₹25-fee BE (38.9)", annotation_position="top")
             fig_v.add_vline(x=50.1, line_dash="dash", line_color=TOKENS["negative"], annotation_text="Mix BE (50.1)", annotation_position="bottom right")
-            fig_v.update_xaxes(range=[0, max(p["orders_per_sn"].max() * 1.48, 56)], title="Average Orders per Store-Night")
+            fig_v.update_xaxes(range=[0, max(p["orders_per_sn"].max() * 2.3, 95)], title="Average Orders per Store-Night")
             chart_with_table(fig_v, 260, show_legend=False)
             takeaway_box("Bengaluru & Mumbai generate nearly 2× the nightly orders per store of Gurugram & Hyderabad.")
 
@@ -122,7 +122,7 @@ def render() -> None:
     h1, h2 = st.columns(2, gap="medium")
     with h1:
         with st.container(border=True):
-            chart_header("City × Hour Night Profitability Heatmap", "Money left per order (₹) across each midnight hour.")
+            chart_header("Which city and hour combinations make money at night?", "Money left per order (₹) across each midnight hour.")
             hm = df_all.pivot_table(index="city", columns="order_hour", values="contribution_margin", aggfunc="mean")
             hm.columns = [f"{int(c):02d}:00" for c in hm.columns]
             fig_hm = px.imshow(
@@ -135,7 +135,7 @@ def render() -> None:
 
     with h2:
         with st.container(border=True):
-            chart_header("Delivery reliability & refund rate by city", "On-time % (higher is better) and refund % (lower is better).")
+            chart_header("Do all cities deliver on time and refund alike?", "On-time % (higher is better) and refund % (lower is better).")
             fig_rr = go.Figure()
             fig_rr.add_bar(name="On-Time %", x=cs_df["city"], y=cs_df["on_time_pct"], marker_color=TOKENS["accent"], text=[fmt_pct(v, 1) for v in cs_df["on_time_pct"]], textposition="outside")
             fig_rr.update_yaxes(range=[0, 105], title="On-Time Delivery (%)")

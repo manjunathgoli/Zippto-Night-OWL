@@ -16,6 +16,7 @@ import pandas as pd
 from src.data_loader import (
     AUDIT_DIR,
     DATA_PROCESSED_DIR,
+    STAGING_DIR,
     DATASET_START_IST,
     IST_TZ,
     LAUNCH_TS_IST,
@@ -262,6 +263,15 @@ def run_cleaning_pipeline(data_dir: str | Path | None = None) -> Dict[str, objec
     test_oids = set(orders_dedup.loc[test_mask_dedup, "order_id"])
     orders_clean_all = orders_dedup.loc[~test_mask_dedup].copy()
     rows_after_test_removal = int(len(orders_clean_all))
+
+    # Test orders are excluded from analysis, but their status split is recorded for audit.
+    test_status_raw = {k: int(v) for k, v in orders_raw.loc[test_mask_raw, "status"].value_counts().items()}
+    test_status_dedup = {k: int(v) for k, v in orders_dedup.loc[test_mask_dedup, "status"].value_counts().items()}
+
+    # Staging layer: every cleaned order (all statuses) after de-duplication and test removal,
+    # before any business filter. Analysis tables are built from this.
+    STAGING_DIR.mkdir(parents=True, exist_ok=True)
+    orders_clean_all.to_parquet(STAGING_DIR / "stg_orders_clean.parquet", index=False)
 
     # Step 5: Split by order status (DELIVERED, CANCELLED, REFUNDED)
     status_counts_after_test = orders_clean_all["status"].value_counts().to_dict()
@@ -677,7 +687,9 @@ def run_cleaning_pipeline(data_dir: str | Path | None = None) -> Dict[str, objec
         "duplicate_normalized_conflicts": int((dup_audit_df["normalized_attr_conflicts"] != "none").sum()),
         "rows_after_dedup": rows_after_dedup,
         "test_rows_raw": test_rows_raw,
+        "test_rows_raw_by_status": test_status_raw,
         "test_rows_removed_after_dedup": test_rows_removed_after_dedup,
+        "test_rows_removed_after_dedup_by_status": test_status_dedup,
         "rows_after_test_removal": rows_after_test_removal,
         "status_counts_after_test_and_dedup": {k: int(v) for k, v in status_counts_after_test.items()},
         "cancelled_orders_clean": int(len(cancelled_out)),

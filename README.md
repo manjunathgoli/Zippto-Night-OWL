@@ -32,7 +32,7 @@ All numbers cover the eight post-launch weeks (28 Sep – 22 Nov 2026) and clean
 | Does night delivery make money? | **No, not after fixed costs.** Night orders lose **₹7.15 lakh** in contribution margin (**−₹24.36 per order**). Day orders earn **+₹94.88 per order**. |
 | Is it profitable before fixed costs? | **Yes, slightly.** Before the ₹2,300 nightly store cost, a night order earns **+₹45.87**. |
 | Where is the loss? | **Gurugram and Hyderabad** (about 23 orders per store-night, against about 50 needed to cover the fixed cost). Together they account for about **78%** of the night loss. |
-| Does free delivery help? | It lifts night orders per user (**+14.9% over eight weeks**), but the lift **fades from +36.6% in week 1 to about 0% in week 8**. Over the same period it leaves each user **₹14.44 worse off** in contribution margin. |
+| Does free delivery help? | It lifts night orders per user (**+14.9% over eight weeks**), but the lift **fades from +36.6% in week 1 to about 0% in week 8**. Over the same period it leaves each user **₹14.45 worse off** in contribution margin. |
 | Does night delivery create habits? | Night buyers repeat often: **85.7%** of night buyers ordered at least twice. But they buy the same amount during the day as other customers, so there is no sign of a daytime spillover. |
 | What should Zippto do? | **Optimise before expanding.** Stop the blanket free delivery, test a ₹25 fee first, and review Gurugram and Hyderabad. Do not expand night delivery yet. |
 
@@ -148,6 +148,15 @@ data/processed/*.parquet   (fact_orders, fact_refunds, fact_store_nights, dimens
    └──► dashboard/app.py  (+ src/ask_data.py, safe SQL templates only)
 ```
 
+**Data layers** (raw data is never edited):
+
+| Layer | Where | What it holds |
+|---|---|---|
+| Raw | Your `data/raw/` folder (not committed) | The supplied CSV and JSON files, exactly as received |
+| Staging | `data/staging/` | Every cleaned order (all statuses) after de-duplication and test removal, before any business filter |
+| Curated | `data/processed/` | Analysis-ready fact and dimension tables (orders, refunds, store-nights, dimensions) |
+| Reporting | `reports/`, `audit/` | Metric results, reconciliation checks, PDFs and figures |
+
 **Key rules used throughout**
 
 - **Night** = orders placed from 00:00 up to (not including) 04:00 IST. Everything else is **day**.
@@ -200,7 +209,7 @@ These are the points a sceptical reviewer would raise. We state them here rather
 4. **Forecast is a rough guide.** The chosen model (simple smoothing with day-of-week seasonality) is picked on RMSE. A naive "repeat last day" forecast scores almost as well. The weekly forecast is flat, with about 3,533 night orders each week. Only 8 weeks of history exist.
 5. **Narrative text is partly fixed.** Some takeaway sentences in the dashboard are written as text, not computed from the data. If the data changes, those sentences may need updating. The recommendations page now computes its figures from the results files.
 6. **Contribution margin ≠ profit.** It excludes corporate overheads, so it cannot show whether Zippto as a company is profitable.
-7. **Customer IDs are included.** `data/processed/dim_customers.parquet` holds customer IDs and signup dates from the supplied dataset. The IDs appear synthetic, but if this repository is shared more widely, consider removing that file (the Customer Behaviour page would then need another source).
+7. **Customer data.** The customer-level table with signup dates (`dim_customers`) is not published: it is git-ignored and built locally only. The order tables still carry the dataset's own customer IDs, which are pseudonymous (no names, phone numbers or addresses were in the dataset).
 8. **Screenshots.** The `screenshots/` folder is empty. Add dashboard screenshots after deployment.
 
 ---
@@ -226,7 +235,9 @@ sql/         DuckDB SQL: 00 raw audit, 01 data quality, 02 business questions, 0
 tests/       Pytest: data quality, metrics, unit economics, store-nights, dashboard pages
 audit/       Cleaning logs and summaries (CSV and JSON)
 reports/     CFO memo, final report, result JSON, reconciliation checks, figures
-data/        processed/ (parquet, committed); raw/ (not committed, you add it)
+data/        raw/ (not committed: you add the dataset)
+            staging/ (all cleaned orders, all statuses; regenerated, not committed)
+            processed/ (curated fact and dimension tables; analysis-ready parquet, committed except dim_customers)
 notebooks/   Walkthrough notebooks for each stage
 WALKTHROUGH_PREPARATION.md   Interview notes: cleaning decisions, unit economics, experiment, likely questions
 docs/AI_JUDGMENT.md          How AI was used, how outputs were checked, and the real mistakes made

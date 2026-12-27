@@ -11,6 +11,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DATA_PROCESSED_DIR = PROJECT_ROOT / "data" / "processed"
+STAGING_DIR = PROJECT_ROOT / "data" / "staging"
 REPORTS_DIR = PROJECT_ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 AUDIT_DIR = PROJECT_ROOT / "audit"
@@ -59,7 +60,7 @@ def resolve_raw_data_dir(explicit_dir: str | Path | None = None) -> Path:
 
 def ensure_output_dirs() -> None:
     """Ensure all generated artifact directories exist."""
-    for directory in (DATA_PROCESSED_DIR, REPORTS_DIR, FIGURES_DIR, AUDIT_DIR):
+    for directory in (DATA_PROCESSED_DIR, STAGING_DIR, REPORTS_DIR, FIGURES_DIR, AUDIT_DIR):
         directory.mkdir(parents=True, exist_ok=True)
 
 

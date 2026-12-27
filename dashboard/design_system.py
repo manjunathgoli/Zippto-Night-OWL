@@ -222,6 +222,8 @@ def inject_global_css() -> None:
             font-size: 0.68rem;
             font-weight: 500;
             color: #8C95A6;
+            white-space: nowrap;   /* keep the small tag on one line; the main label wraps instead */
+            flex-shrink: 0;
         }
         .zp-kpi-val {
             font-size: 1.65rem;

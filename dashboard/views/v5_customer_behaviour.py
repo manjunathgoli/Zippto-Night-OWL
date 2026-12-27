@@ -104,7 +104,7 @@ def render() -> None:
     r1, r2 = st.columns(2, gap="medium")
     with r1:
         with st.container(border=True):
-            chart_header("Repeat rate by city", "Share of night buyers in each city who placed 2+ midnight orders.")
+            chart_header("Which city has the most repeat night buyers?", "Share of night buyers in each city who placed 2+ midnight orders.")
             city_rep = []
             for city, cg in df_night.groupby("city"):
                 vc = cg.groupby("customer_id")["order_id"].count()
@@ -144,7 +144,7 @@ def render() -> None:
     section_heading("Cohort Retention Over Time", "Track what percentage of customers from each launch week returned to order in later weeks.")
     with st.container(border=True):
         chart_header(
-            "First-night-order cohort retention (%)",
+            "Do night customers keep coming back?",
             "Each row is customers whose very first midnight order happened in that week. Darker teal = more returned.",
         )
         coh_df = pd.DataFrame(bundle["exp"]["first_night_cohort_retention"])

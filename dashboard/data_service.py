@@ -58,7 +58,6 @@ def load_bundle() -> Dict[str, Any]:
         "fact_store_nights": fsn,
         "fact_refunds": tables["fact_refunds"],
         "fact_cancelled": tables["fact_cancelled"],
-        "dim_customers": tables["dim_customers"],
         "dim_stores": tables["dim_stores"],
         "dim_experiment": tables["dim_experiment"],
         "dim_rider_cost": tables["dim_rider_cost"],

@@ -56,7 +56,7 @@ def render() -> None:
     section_heading("Where Does the Money Go?", "Follow an average midnight order from gross margin to final cash left over.")
     with st.container(border=True):
         chart_header(
-            "Revenue-to-Margin Waterfall (Per Night Order)",
+            "Where does the money from one night order go?",
             "Green adds cash, red subtracts costs, purple shows running subtotals (post-discount & post-refund).",
         )
         ngm_o = s["net_goods_margin"] / n
@@ -99,7 +99,7 @@ def render() -> None:
     c1, c2 = st.columns(2, gap="medium")
     with c1:
         with st.container(border=True):
-            chart_header("Total Cost Breakdown", "Where every rupee of night operating cost is spent.")
+            chart_header("What is night operating cost made of?", "Where every rupee of night operating cost is spent.")
             cost_df = pd.DataFrame([
                 {"Cost": "Store-Night Overhead (Fixed)", "INR": oh, "Type": "Fixed"},
                 {"Cost": "Rider Payouts (Variable)", "INR": s["rider_cost"], "Type": "Variable"},
@@ -117,7 +117,7 @@ def render() -> None:
 
     with c2:
         with st.container(border=True):
-            chart_header("The cost of keeping stores open", "Night-enabled stores incur ₹2,300/night even if zero customers order.")
+            chart_header("What does it cost to keep stores open at night?", "Night-enabled stores incur ₹2,300/night even if zero customers order.")
             n_sn = len(fsn_sub)
             zero_sn = int(fsn_sub["is_zero_order_night"].sum()) if n_sn else 0
             active_sn = n_sn - zero_sn
@@ -157,7 +157,7 @@ def render() -> None:
     t1, t2 = st.columns(2, gap="medium")
     with t1:
         with st.container(border=True):
-            chart_header("Night money left per order, week by week", "Track whether night economics improved or worsened since launch.")
+            chart_header("Is money left per night order improving each week?", "Track whether night economics improved or worsened since launch.")
             wk = df.groupby("week_num", as_index=False).agg(cm_pre=("contribution_margin_pre_store", "sum"), orders=("order_id", "count"))
             wk_oh = fsn_sub.groupby("week_num", as_index=False)["store_night_cost"].sum()
             wkm = wk.merge(wk_oh, on="week_num", how="left").fillna(0)
@@ -175,7 +175,7 @@ def render() -> None:
 
     with t2:
         with st.container(border=True):
-            chart_header("Higher nightly volume unlocks profitability", "Average money left per order by orders received at a store in one night.")
+            chart_header("Does more volume per store make night pay?", "Average money left per order by orders received at a store in one night.")
             vc = pd.DataFrame(bundle["ue"]["store_night_volume_curve"])
             fig_vc = go.Figure(go.Bar(
                 x=vc["orders_bin"], y=vc["avg_cm_per_order_inr"],
