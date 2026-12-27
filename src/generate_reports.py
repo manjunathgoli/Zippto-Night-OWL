@@ -176,7 +176,7 @@ def build_cfo_memo(data: dict) -> Path:
     story.append(_callout(
         "<b>1. DECISION: CONTINUE WITH MODIFICATIONS</b>  —  Do <u>not</u> discontinue Night Owl outright, and do <u>not</u> keep subsidizing free delivery across all 4 cities. "
         "<b>Immediately (a) eliminate free night delivery (reinstate ₹25 fee) and (b) pause night ops in Gurugram & Hyderabad</b> while operating Bengaluru & Mumbai as lean night hubs. "
-        "If order volumes hold (no drop after the fee change), BLR + MUM at a ₹25 fee move from <b>-₹1.57L loss</b> to <b>+₹0.98L (+₹5.15/order)</b> (hypothetical best case). With a 10% drop in orders they stay at about <b>-₹0.15L</b>. Hub consolidation to 2 dark stores/city could add up to <b>+₹6.13L</b> if its cost saving materialises (untested assumption).",
+        "If orders hold, BLR + MUM at a ₹25 fee move from <b>-₹1.57L</b> to <b>+₹0.98L</b> (best case). With a 10% order drop they stay near <b>-₹0.15L</b>. Hub consolidation (up to <b>+₹6.13L</b>) is untested.",
         bg=GREEN_BG, accent=EMERALD, width=W, pad=6,
     ))
     story.append(Spacer(1, 6))
@@ -640,10 +640,23 @@ def generate_all_reports() -> dict[str, Path]:
         "ps": ps, "ue": ue, "exp": exp, "fc": fc,
         "recon": recon, "sql_res": sql_res, "dq_df": dq_df, "city_audit": city_audit,
     }
-    return {
-        "cfo_memo": build_cfo_memo(payload),
-        "final_report": build_final_report(payload),
-    }
+    memo_path = build_cfo_memo(payload)
+    report_path = build_final_report(payload)
+    append_memo_to_report(report_path, memo_path)
+    return {"cfo_memo": memo_path, "final_report": report_path}
+
+
+def append_memo_to_report(report_path: Path, memo_path: Path) -> None:
+    """Add the one-page CFO memo as the final page(s) of the full report, so one file holds both."""
+    from pypdf import PdfReader, PdfWriter
+
+    writer = PdfWriter()
+    for source in (report_path, memo_path):
+        for page in PdfReader(str(source)).pages:
+            writer.add_page(page)
+    with report_path.open("wb") as fh:
+        writer.write(fh)
+    print(f"Appended CFO memo to the final report: {report_path}")
 
 
 if __name__ == "__main__":

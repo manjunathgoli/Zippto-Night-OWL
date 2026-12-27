@@ -19,7 +19,7 @@
 | Document | What it is | Link |
 |---|---|---|
 | **CFO memo** (one page) | The decision, the evidence, the money, and the 90-day plan | [reports/cfo_memo.pdf](https://github.com/manjunathgoli/Zippto-Night-OWL/blob/main/reports/cfo_memo.pdf) |
-| **Full report** | Method, all 12 business answers, experiment and risks | [reports/final_report.pdf](https://github.com/manjunathgoli/Zippto-Night-OWL/blob/main/reports/final_report.pdf) |
+| **Full report** | Method, all 12 business answers, experiment and risks. The CFO memo is the last page. | [reports/final_report.pdf](https://github.com/manjunathgoli/Zippto-Night-OWL/blob/main/reports/final_report.pdf) |
 | **Interactive dashboard** | Nine pages, filters, data tables, CSV downloads | Live link: see the README |
 
 ---
