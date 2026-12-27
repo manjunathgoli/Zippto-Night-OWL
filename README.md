@@ -192,7 +192,7 @@ Every decision is written to `audit/`, and the full list of automated checks is 
 | Net GMV | Gross GMV minus refunds |
 | AOV | Gross GMV ÷ delivered orders |
 | On-time | Actual delivery minutes ≤ promised minutes (valid timings only) |
-| Contribution margin (CM) | 22% of (GMV − discount, net of refunds) + delivery fee − rider cost − ₹7 packaging − store-night overhead |
+| Contribution margin (CM) | 22% of (GMV − discount) + delivery fee − rider cost − ₹7 packaging − store-night overhead |
 | Night repeat rate | Night customers with 2+ night orders ÷ night customers with 1+ |
 | Refund rate | Refunded GMV ÷ GMV |
 | Night orders per assigned user | Night delivered orders ÷ all assigned users (including non-buyers) |
