@@ -36,6 +36,7 @@ from dashboard.views import (
     v6_experiment,
     v7_data_quality,
     v8_recommendations,
+    v9_data_explorer,
 )
 
 st.set_page_config(
@@ -75,6 +76,7 @@ nav = st.navigation([
     st.Page(v6_experiment.render, title="Free Delivery Experiment", icon=":material/science:", url_path="experiment"),
     st.Page(v7_data_quality.render, title="Data Quality", icon=":material/verified_user:", url_path="data-quality"),
     st.Page(v8_recommendations.render, title="Business Recommendations", icon=":material/lightbulb:", url_path="recommendations"),
+    st.Page(v9_data_explorer.render, title="Explore the Data", icon=":material/table_view:", url_path="explore-data"),
 ])
 
 # Keep the sidebar focused on page navigation and move the shared controls into

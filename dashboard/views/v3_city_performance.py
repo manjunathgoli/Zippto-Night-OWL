@@ -7,6 +7,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, empty_state, page_header, section_heading, takeaway_box
 from dashboard.data_service import (
     compute_overhead_for_slice,
@@ -94,7 +96,7 @@ def render() -> None:
             ))
             fig.add_vline(x=0, line_color=TOKENS["text"], line_width=1)
             fig.update_xaxes(range=[min(p["cm_per_order"].min() * 1.32, -8), max(p["cm_per_order"].max() * 1.25, 10)], title="Money Left per Night Order (₹)")
-            st.plotly_chart(style_fig(fig, 260, show_legend=False), width="stretch")
+            chart_with_table(fig, 260, show_legend=False)
             takeaway_box(
                 f"<b>{p.iloc[0]['city']}</b> is the most unprofitable city at {fmt_inr(p.iloc[0]['cm_per_order'])}/order "
                 f"because fixed store overhead is spread across fewer deliveries."
@@ -113,7 +115,7 @@ def render() -> None:
             fig_v.add_vline(x=38.9, line_dash="dot", line_color=TOKENS["positive"], annotation_text="₹25-fee BE (38.9)", annotation_position="top")
             fig_v.add_vline(x=50.1, line_dash="dash", line_color=TOKENS["negative"], annotation_text="Mix BE (50.1)", annotation_position="bottom right")
             fig_v.update_xaxes(range=[0, max(p["orders_per_sn"].max() * 1.48, 56)], title="Average Orders per Store-Night")
-            st.plotly_chart(style_fig(fig_v, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_v, 260, show_legend=False)
             takeaway_box("Bengaluru & Mumbai generate nearly 2× the nightly orders per store of Gurugram & Hyderabad.")
 
     # Heatmap & Reliability
@@ -128,7 +130,7 @@ def render() -> None:
                 color_continuous_scale=[[0.0, TOKENS["negative"]], [0.55, "#FDE8C8"], [1.0, TOKENS["accent"]]],
                 labels={"color": "CM / Ord (₹)"},
             )
-            st.plotly_chart(style_fig(fig_hm, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_hm, 260, show_legend=False)
             takeaway_box("Losses are driven by city density, not a single bad hour — every city performs consistently from 00:00 to 03:59 IST.")
 
     with h2:
@@ -137,7 +139,7 @@ def render() -> None:
             fig_rr = go.Figure()
             fig_rr.add_bar(name="On-Time %", x=cs_df["city"], y=cs_df["on_time_pct"], marker_color=TOKENS["accent"], text=[fmt_pct(v, 1) for v in cs_df["on_time_pct"]], textposition="outside")
             fig_rr.update_yaxes(range=[0, 105], title="On-Time Delivery (%)")
-            st.plotly_chart(style_fig(fig_rr, 260), width="stretch")
+            chart_with_table(fig_rr, 260)
             takeaway_box("Delivery reliability is evenly balanced across all four cities (~80% within the 15-minute night promise).")
 
     # Interactive City Drill-Down
@@ -168,7 +170,7 @@ def render() -> None:
             fig_wk = px.line(wk_c, x="wk", y="order_id", markers=True, color_discrete_sequence=[CITY_COLORS.get(sel_city, TOKENS["brand"])], labels={"order_id": "Night Orders", "wk": "Week"})
             fig_wk.update_traces(line=dict(width=2.5))
             fig_wk.update_yaxes(rangemode="tozero")
-            st.plotly_chart(style_fig(fig_wk, 250, show_legend=False), width="stretch")
+            chart_with_table(fig_wk, 250, show_legend=False)
 
     with d2:
         with st.container(border=True):

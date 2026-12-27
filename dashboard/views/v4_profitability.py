@@ -7,6 +7,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, empty_state, kpi_card, page_header, section_heading, takeaway_box
 from dashboard.data_service import (
     compute_overhead_for_slice,
@@ -87,7 +89,7 @@ def render() -> None:
             totals=dict(marker=dict(color=TOKENS["brand"])),
         ))
         fig_wf.update_yaxes(title="INR per Night Order (₹)", range=[min(cm_o - 22, -45), nr_o + 28])
-        st.plotly_chart(style_fig(fig_wf, 360, show_legend=False), width="stretch")
+        chart_with_table(fig_wf, 360, show_legend=False)
         takeaway_box(
             f"Each night order actually <b>contributes +{fmt_inr(pre_o)}</b> before fixed overhead — the loss comes because "
             f"<b>{fmt_inr(oh_o)}/order</b> of fixed store-night cost exceeds that margin by <b>{fmt_inr(abs(cm_o))}/order</b>."
@@ -110,7 +112,7 @@ def render() -> None:
                 textposition="outside",
             ))
             fig_cb.update_xaxes(range=[0, max(cost_df["INR"].max() / 1e5 * 1.45, 5)], title="Total Cost (₹ Lakh)")
-            st.plotly_chart(style_fig(fig_cb, 250, show_legend=False), width="stretch")
+            chart_with_table(fig_cb, 250, show_legend=False)
             takeaway_box("Fixed store-night cost is the single largest expense — even ahead of rider payouts.")
 
     with c2:
@@ -168,7 +170,7 @@ def render() -> None:
             ))
             fig_w.add_hline(y=0, line_color=TOKENS["text"], line_width=1)
             fig_w.update_yaxes(range=[min(wkm["cm_per_ord"].min() * 1.35, -10), max(wkm["cm_per_ord"].max() * 1.3, 10)], title="Money Left / Order (₹)")
-            st.plotly_chart(style_fig(fig_w, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_w, 260, show_legend=False)
             takeaway_box("Losses widened slightly after Launch Week 1 as the temporary free-delivery order spike faded.")
 
     with t2:
@@ -183,7 +185,7 @@ def render() -> None:
             fig_vc.add_hline(y=0, line_color=TOKENS["text"], line_width=1)
             fig_vc.update_xaxes(title="Orders at Store in One Night")
             fig_vc.update_yaxes(range=[min(vc["avg_cm_per_order_inr"].min() * 1.25, -15), max(vc["avg_cm_per_order_inr"].max() * 1.5, 15)], title="Avg Money Left / Order (₹)")
-            st.plotly_chart(style_fig(fig_vc, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_vc, 260, show_legend=False)
             takeaway_box("Store-nights with <b>51–66 orders</b> are profitable <b>67.7%</b> of the time; those under 30 orders lose money 100% of the time.")
 
     with st.expander("Explore 'What-If' Sensitivity Scenarios (Hypothetical — Not Observed Results)"):

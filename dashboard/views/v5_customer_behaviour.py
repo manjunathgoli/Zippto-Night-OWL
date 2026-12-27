@@ -8,6 +8,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, empty_state, kpi_card, page_header, section_heading, takeaway_box
 from dashboard.data_service import date_range_label, filter_orders, get_filter_state, load_bundle
 from dashboard.design_system import CITY_COLORS, TOKENS, fmt_inr, fmt_num, fmt_pct, render_html_table, style_fig
@@ -80,7 +82,7 @@ def render() -> None:
                 textposition="outside",
             ))
             fig_nr.update_yaxes(range=[0, max(nr_df["Customers"]) * 1.25], title="Unique Customers")
-            st.plotly_chart(style_fig(fig_nr, 280, show_legend=False), width="stretch")
+            chart_with_table(fig_nr, 280, show_legend=False)
             takeaway_box(f"Nearly 9 in 10 midnight shoppers ({fmt_pct(rep_rate, 1)}) ordered again — strong evidence of genuine repeat habit.")
 
     with c2:
@@ -94,7 +96,7 @@ def render() -> None:
             ))
             fig_f.update_xaxes(dtick=1, title="Midnight Orders Placed")
             fig_f.update_yaxes(range=[0, freq["customers"].max() * 1.22], title="Unique Customers")
-            st.plotly_chart(style_fig(fig_f, 280, show_legend=False), width="stretch")
+            chart_with_table(fig_f, 280, show_legend=False)
             takeaway_box(f"The typical midnight buyer placed <b>{int(cust_counts.median())} orders</b> (max {int(cust_counts.max())} orders in the selected window).")
 
     # Row 2: Repeat rate by City & Weekly Active Repeat Share
@@ -115,7 +117,7 @@ def render() -> None:
                 textposition="outside",
             ))
             fig_cr.update_xaxes(range=[0, 118], title="Night Repeat Rate (%)")
-            st.plotly_chart(style_fig(fig_cr, 255, show_legend=False), width="stretch")
+            chart_with_table(fig_cr, 255, show_legend=False)
             takeaway_box("Repeat buying is consistently high across all four cities — not just a Bengaluru phenomenon.")
 
     with r2:
@@ -131,7 +133,7 @@ def render() -> None:
                 text=[f"{v:.3f} ord/user" for v in comp_ba["Day Orders"]], textposition="outside",
             ))
             fig_ba.update_yaxes(range=[0, 4.5], title="Avg Daytime Orders per Customer")
-            st.plotly_chart(style_fig(fig_ba, 255, show_legend=False), width="stretch")
+            chart_with_table(fig_ba, 255, show_legend=False)
             takeaway_box(
                 f"Virtually identical! Night buyers placed <b>{ba['night_users_avg_day_orders']:.2f}</b> daytime orders vs "
                 f"<b>{ba['non_night_users_avg_day_orders']:.2f}</b> for non-night users (p = {ba['day_orders_p_value']}). "
@@ -162,5 +164,5 @@ def render() -> None:
             hoverongaps=False,
         ))
         fig_coh.update_yaxes(autorange="reversed")
-        st.plotly_chart(style_fig(fig_coh, 310, show_legend=False), width="stretch")
+        chart_with_table(fig_coh, 310, show_legend=False)
         takeaway_box("Roughly one in three early adopters (30–34%) stayed active every single subsequent week through Week 8 — showing genuine habitual retention among core users.")

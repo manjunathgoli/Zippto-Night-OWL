@@ -6,6 +6,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, hero_banner, insight_card, page_header, section_heading, takeaway_box
 from dashboard.data_service import load_bundle
 from dashboard.design_system import TOKENS, fmt_inr, fmt_inr_compact, fmt_num, render_html_table, style_fig
@@ -127,7 +129,7 @@ def render() -> None:
             fig_fc.add_trace(go.Scatter(x=fd["order_date"], y=fd["lo_95"], mode="lines", line=dict(width=0), fill="tonexty", fillcolor="rgba(99,91,255,0.12)", name="95% Range"))
             fig_fc.add_trace(go.Scatter(x=fd["order_date"], y=fd["forecast"], mode="lines", name="Forecast", line=dict(color=TOKENS["brand"], width=2.4, dash="dash")))
             fig_fc.update_yaxes(title="Daily Night Orders")
-            st.plotly_chart(style_fig(fig_fc, 290), width="stretch")
+            chart_with_table(fig_fc, 290)
             takeaway_box(
                 f"Holdout backtest error (MAPE) is <b>{fc['backtest_metrics'][0]['MAPE_pct']:.2f}%</b>, projecting ~<b>3,533 night orders/week</b>. "
                 f"Only 8 weeks of history exist, so seasonality & policy changes are excluded."

@@ -117,3 +117,68 @@ def glossary_strip() -> None:
             with col:
                 st.markdown(f"**{t}**")
                 st.caption(d)
+
+
+# ---------------------------------------------------------------------------
+# Data-transparency helpers: every chart can show the exact numbers behind it,
+# and every table can be downloaded as CSV. Reviewers can check the work
+# without leaving the dashboard.
+# ---------------------------------------------------------------------------
+
+import pandas as pd  # noqa: E402  (kept near the helpers that use it)
+from dashboard.design_system import style_fig  # noqa: E402
+
+
+def figure_to_table(fig) -> pd.DataFrame:
+    """Turn the traces of a Plotly figure into a tidy long table: Series | Label | Value."""
+    rows: list[dict] = []
+    for trace in fig.data:
+        name = getattr(trace, "name", None) or "Value"
+        ttype = getattr(trace, "type", "")
+        if ttype == "heatmap":
+            xs, ys, zs = list(trace.x), list(trace.y), trace.z
+            for yi, y in enumerate(ys):
+                for xi, x in enumerate(xs):
+                    rows.append({"Series": name, "Label": f"{y} · {x}", "Value": zs[yi][xi]})
+            continue
+        if ttype in ("pie", "funnel"):
+            for label, value in zip(trace.labels, trace.values):
+                rows.append({"Series": name, "Label": str(label), "Value": value})
+            continue
+        if getattr(trace, "x", None) is None or getattr(trace, "y", None) is None:
+            continue
+        for x, y in zip(trace.x, trace.y):
+            rows.append({"Series": name, "Label": str(x), "Value": y})
+    return pd.DataFrame(rows, columns=["Series", "Label", "Value"])
+
+
+def chart_with_table(fig, height: int = 300, show_legend: bool = True, label: str = "View the data behind this chart") -> None:
+    """Render a styled Plotly chart followed by a collapsible, downloadable data table."""
+    st.plotly_chart(style_fig(fig, height, show_legend=show_legend), width="stretch")
+    table = figure_to_table(fig)
+    if table.empty:
+        return
+    with st.expander(label, icon=":material/table_chart:"):
+        st.dataframe(table, hide_index=True, width="stretch", height=min(420, 38 + 35 * len(table)))
+        st.download_button(
+            "Download CSV",
+            table.to_csv(index=False).encode("utf-8"),
+            file_name="chart_data.csv",
+            mime="text/csv",
+            key=f"dl_{id(fig)}",
+            icon=":material/download:",
+        )
+
+
+def data_table(df: pd.DataFrame, title: str, file_name: str, key: str, expanded: bool = False) -> None:
+    """Show any dataframe in a searchable, sortable table with row count and CSV download."""
+    with st.expander(f"{title}  ·  {len(df):,} rows", expanded=expanded, icon=":material/table_view:"):
+        st.dataframe(df, hide_index=True, width="stretch", height=min(480, 38 + 35 * min(len(df), 200)))
+        st.download_button(
+            "Download CSV",
+            df.to_csv(index=False).encode("utf-8"),
+            file_name=file_name,
+            mime="text/csv",
+            key=f"dl_{key}",
+            icon=":material/download:",
+        )

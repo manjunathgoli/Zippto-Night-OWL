@@ -7,6 +7,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import (
     chart_header,
     empty_state,
@@ -217,7 +219,7 @@ def render() -> None:
                 )
                 fig_nd.update_layout(barmode="group", yaxis=dict(autorange="reversed"))
                 fig_nd.update_xaxes(showticklabels=False, range=[-85, max(d_vals + n_vals) * 1.28])
-                st.plotly_chart(style_fig(fig_nd, 275), width="stretch")
+                chart_with_table(fig_nd, 275)
                 takeaway_box(
                     f"Midnight baskets are {fmt_inr(abs(s_day['aov'] - s_night['aov']), 0)} smaller than daytime, "
                     f"refunds are higher ({fmt_pct(s_night['refund_rate_pct'], 2)} vs {fmt_pct(s_day['refund_rate_pct'], 2)}), "
@@ -261,7 +263,7 @@ def render() -> None:
             )
             fig_t.update_traces(line=dict(width=2.5))
             fig_t.update_yaxes(rangemode="tozero")
-            st.plotly_chart(style_fig(fig_t, 275), width="stretch")
+            chart_with_table(fig_t, 275)
 
             if s_night["orders"] > 0 and gran == "Weekly":
                 nw = df[df["is_night"]].groupby("week_num")["order_id"].count().sort_index()
@@ -298,7 +300,7 @@ def render() -> None:
             xmax = max(c_plot[metric_col].max() * 1.25, 10)
             fig_c.update_xaxes(range=[xmin, xmax], title="Money Left per Delivery (₹)")
             fig_c.add_vline(x=0, line_color=TOKENS["text"], line_width=1)
-            st.plotly_chart(style_fig(fig_c, 250, show_legend=False), width="stretch")
+            chart_with_table(fig_c, 250, show_legend=False)
             top_c = c_plot.iloc[-1]
             bot_c = c_plot.iloc[0]
             takeaway_box(

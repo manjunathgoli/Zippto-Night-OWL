@@ -7,6 +7,8 @@ import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, empty_state, page_header, section_heading, takeaway_box
 from dashboard.data_service import (
     compute_overhead_for_slice,
@@ -109,7 +111,7 @@ def render() -> None:
                 )
             fig_gmv.update_xaxes(dtick=2, title="Hour of Day (IST)")
             fig_gmv.update_yaxes(title="Gross GMV (₹ Lakh)")
-            st.plotly_chart(style_fig(fig_gmv, 300), width="stretch")
+            chart_with_table(fig_gmv, 300)
             peak_hr = hr.loc[hr["gmv"].idxmax()]
             takeaway_box(
                 f"Peak sales occur at <b>{int(peak_hr['order_hour']):02d}:00 IST</b> ({fmt_inr_compact(peak_hr['gmv'])}). "
@@ -134,7 +136,7 @@ def render() -> None:
             fig_cm.add_hline(y=0, line_color=TOKENS["text"], line_width=1)
             fig_cm.update_xaxes(dtick=2, title="Hour of Day (IST)")
             fig_cm.update_yaxes(title="Money Left per Order (₹)")
-            st.plotly_chart(style_fig(fig_cm, 300), width="stretch")
+            chart_with_table(fig_cm, 300)
             n_hr = hr[hr["order_type"] == "Night"]
             if not n_hr.empty:
                 worst_h = n_hr.loc[n_hr["cm_per_order"].idxmin()]
@@ -160,7 +162,7 @@ def render() -> None:
                 text=[fmt_pct(v, 1) for v in ot_df["Rate"]], textposition="outside",
             ))
             fig_ot.update_yaxes(range=[0, 105], title="On-Time Delivery (%)")
-            st.plotly_chart(style_fig(fig_ot, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_ot, 260, show_legend=False)
             takeaway_box(
                 f"Night hits <b>{fmt_pct(s_night['on_time_pct'], 1)}</b> on-time largely because it has a 15-minute promise "
                 f"(avg {s_night['avg_delivered_min']:.1f} min) versus Day's tighter 10-minute promise (avg {s_day['avg_delivered_min']:.1f} min)."
@@ -181,7 +183,7 @@ def render() -> None:
                 text=[fmt_pct(v, 2) for v in rf_df["Rate"]], textposition="outside",
             ))
             fig_rf.update_yaxes(range=[0, max(rf_df["Rate"].max() * 1.38, 1)], title="Refund Rate (%)")
-            st.plotly_chart(style_fig(fig_rf, 260, show_legend=False), width="stretch")
+            chart_with_table(fig_rf, 260, show_legend=False)
             ratio = (s_night["refund_rate_pct"] / s_day["refund_rate_pct"]) if s_day["refund_rate_pct"] > 0 else 0
             takeaway_box(
                 f"Night orders have a <b>{ratio:.2f}× higher refund rate</b> ({fmt_pct(s_night['refund_rate_pct'], 2)} vs "

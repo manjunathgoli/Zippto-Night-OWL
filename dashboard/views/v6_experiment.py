@@ -6,6 +6,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, hero_banner, kpi_card, page_header, section_heading, takeaway_box
 from dashboard.data_service import load_bundle
 from dashboard.design_system import TOKENS, fmt_inr, fmt_num, fmt_pct, render_html_table, style_fig
@@ -95,7 +97,7 @@ def render() -> None:
             ))
             fig_nv.update_xaxes(dtick=1, title="Weeks Since Launch (1 = W9, 8 = W16)")
             fig_nv.update_yaxes(title="Night Orders / Assigned User")
-            st.plotly_chart(style_fig(fig_nv, 290), width="stretch")
+            chart_with_table(fig_nv, 290)
             takeaway_box("Control demand stayed flat (~0.080–0.085/week), so the drop is fading excitement for free delivery — not a market slowdown.")
 
     with n2:
@@ -116,7 +118,7 @@ def render() -> None:
             fig_lf.add_hline(y=0, line_dash="dash", line_color=TOKENS["text"], line_width=1)
             fig_lf.update_xaxes(dtick=1, title="Weeks Since Launch (1 = W9, 8 = W16)")
             fig_lf.update_yaxes(title="Relative Lift vs Control (%)")
-            st.plotly_chart(style_fig(fig_lf, 290), width="stretch")
+            chart_with_table(fig_lf, 290)
             takeaway_box(
                 f"Lift fell by <b>{ntrend['slope_lift_pct_per_week']:.2f} pp/week</b> (R² = {ntrend['r_squared_lift']:.2f}, p = {ntrend['p_value_lift_trend']:.4f}). "
                 f"By Week 8, the result was <b>{w8['freq_lift_pct']:+.2f}%</b> (p = {w8['freq_p_value']:.3f} — no reliable lift)."

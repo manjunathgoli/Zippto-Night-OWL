@@ -6,6 +6,8 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
+from dashboard.components import chart_with_table
+
 from dashboard.components import chart_header, hero_banner, kpi_card, page_header, section_heading, takeaway_box
 from dashboard.data_service import load_bundle
 from dashboard.design_system import TOKENS, fmt_num, render_html_table, style_fig
@@ -76,7 +78,7 @@ def render() -> None:
                 textposition="outside",
             ))
             tz_fig.update_yaxes(range=[0, ps["raw_utc_night_after_tz_fix"] * 1.25], title="Night Orders in legacy_pos")
-            st.plotly_chart(style_fig(tz_fig, 260, show_legend=False), width="stretch")
+            chart_with_table(tz_fig, 260, show_legend=False)
             takeaway_box(
                 f"Because UTC is 5 hours 30 minutes behind India, <b>{fmt_num(ps['tz_reclassified_night_day_rows'])} rows</b> "
                 f"were wrongly classified between Night and Day before conversion."
@@ -97,7 +99,7 @@ def render() -> None:
                 textposition="outside",
             ))
             st_fig.update_yaxes(range=[0, ps["delivered_orders_clean_16w"] * 1.18], title="Unique Records")
-            st.plotly_chart(style_fig(st_fig, 260, show_legend=False), width="stretch")
+            chart_with_table(st_fig, 260, show_legend=False)
             takeaway_box(
                 f"<b>{fmt_num(ps['refund_cross_night_day_boundary'])} refunds</b> arrive +6 hours later across the night/day boundary. "
                 f"Linking each refund back to its original order keeps refund rates accurate."

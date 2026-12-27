@@ -29,6 +29,9 @@ experiment_assignment.csv
 
 # Generated large binary artifacts (reproducible via pipeline)
 data/processed/*.parquet
+# Dashboard reads these parquet outputs directly. Committing them lets Streamlit Cloud
+# start without rebuilding from raw data. The 39 MB DuckDB file stays ignored.
+!data/processed/*.parquet
 data/processed/*.duckdb
 data/processed/*.duckdb.wal
 data/processed/*.csv
@@ -46,3 +49,6 @@ reports/.mplcache/
 !audit/*.csv
 !audit/*.json
 !screenshots/*.png
+
+# pytest temp folders
+.pytest_tmp/
